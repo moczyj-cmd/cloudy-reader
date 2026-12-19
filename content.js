@@ -823,8 +823,7 @@ function executeAudioState(tilesArray) {
         output[i] = tailSample * (1 - t) + output[i] * t;
       }
     }
-
-    brownNoiseNode = cloudyAudioCtx.createBufferSource();
+        brownNoiseNode = cloudyAudioCtx.createBufferSource();
     brownNoiseNode.buffer = noiseBuffer;
     brownNoiseNode.loop = true;
 
@@ -832,10 +831,24 @@ function executeAudioState(tilesArray) {
     brownFilterNode.type = "lowpass";
     brownFilterNode.frequency.setValueAtTime(420, cloudyAudioCtx.currentTime);
 
-    brownNoiseNode.connect(brownFilterNode);
+
+        brownNoiseNode.connect(brownFilterNode);
     brownFilterNode.connect(mainAudioGain);
     brownNoiseNode.start();
   }
+
+  if (freqMode === "5") {
+    pulseLfoNode = cloudyAudioCtx.createOscillator();
+    pulseLfoGain = cloudyAudioCtx.createGain();
+    pulseLfoNode.type = "sine";
+    pulseLfoNode.frequency.setValueAtTime(0.12, cloudyAudioCtx.currentTime);
+    pulseLfoGain.gain.setValueAtTime(0.006, cloudyAudioCtx.currentTime);
+    pulseLfoNode.connect(pulseLfoGain);
+    pulseLfoGain.connect(mainAudioGain.gain);
+    pulseLfoNode.start();
+  }
+}
+
 
 
 // -------------------------------------------------------------
@@ -1036,6 +1049,83 @@ function injectStyleIntoNestedTargets(cssText) {
   });
 }
 
+const ICON_FONT_REGEX =
+  /symbol|icon|glyph|awesome|icomoon|codicon|octicon|luminous|material\s*(icons|symbols)/i;
+
+const ICON_CANDIDATE_SELECTOR =
+  'mat-icon, i, .notranslate, [fonticon], [data-mat-icon-type], [data-mat-icon-name], [role="img"], [aria-hidden="true"], [class*="icon" i], [class*="symbol" i], [class*="glyph" i], [class*="ligature" i], button, button span, button div, a span, a div';
+
+function tagIconFontElements(roots = null) {
+  const sheet = document.getElementById("cloudy-theme-styles");
+  const wasActive = !!sheet && !sheet.disabled;
+  if (wasActive) sheet.disabled = true;
+
+  try {
+    const targets = roots && roots.length > 0 ? roots : [document.body];
+    const seen = new Set();
+
+    const inspectEl = (el) => {
+      if (!el || el.nodeType !== Node.ELEMENT_NODE || seen.has(el)) return;
+      seen.add(el);
+      if (el.getAttribute("data-cloudy-icon") === "true") return;
+
+      const tag = el.tagName ? el.tagName.toLowerCase() : "";
+      if (
+        tag === "mat-icon" ||
+        el.hasAttribute("fonticon") ||
+        el.hasAttribute("data-mat-icon-type") ||
+        el.hasAttribute("data-mat-icon-name")
+      ) {
+        el.setAttribute("data-cloudy-icon", "true");
+        return;
+      }
+
+      let style;
+      try {
+        style = window.getComputedStyle(el);
+      } catch (e) {
+        return;
+      }
+      if (style && ICON_FONT_REGEX.test(style.fontFamily || "")) {
+        el.setAttribute("data-cloudy-icon", "true");
+        return;
+      }
+
+      if (el.childElementCount === 0) {
+        try {
+          const beforeStyle = window.getComputedStyle(el, "::before");
+          if (
+            beforeStyle &&
+            beforeStyle.content &&
+            beforeStyle.content !== "none" &&
+            beforeStyle.content !== '""' &&
+            ICON_FONT_REGEX.test(beforeStyle.fontFamily || "")
+          ) {
+            el.setAttribute("data-cloudy-icon", "true");
+          }
+        } catch (e) {}
+      }
+    };
+
+    for (let i = 0; i < targets.length; i++) {
+      const root = targets[i];
+      if (!root || root.nodeType !== Node.ELEMENT_NODE) continue;
+      if (root.matches && root.matches(ICON_CANDIDATE_SELECTOR)) {
+        inspectEl(root);
+      }
+      if (root.querySelectorAll) {
+        const matches = root.querySelectorAll(ICON_CANDIDATE_SELECTOR);
+        for (let j = 0; j < matches.length; j++) {
+          inspectEl(matches[j]);
+        }
+      }
+    }
+  } finally {
+    if (wasActive) sheet.disabled = false;
+  }
+}
+
+
 function applyTypographyEngine(manifestState, resolved) {
   let legacySheet = document.getElementById("lotus-theme-styles");
   if (legacySheet) legacySheet.remove();
@@ -1074,14 +1164,19 @@ function applyTypographyEngine(manifestState, resolved) {
 
   if (!activeFontObj) return;
 
+    tagIconFontElements();
+
+  const iconGuard =
+    ':not([data-cloudy-icon="true"]):not([data-cloudy-icon="true"] *):not(mat-icon):not(mat-icon *):not([fonticon]):not([data-mat-icon-type]):not([class*="icon" i]):not([class*="symbol" i]):not([class*="glyph" i]):not([class*="ligature" i]):not([class*="material-icons" i]):not([class*="material-symbols" i])';
+
   const paintTarget =
-    'body, div:not([class*="icon"]):not([class*="symbol"]):not([class*="code"]):not([id^="cloudy-"]), p, h1, h2, h3, h4, h5, h6, span:not([class*="icon"]):not([class*="symbol"]):not([class*="token"]):not([class*="material-icons"]), a, li, td, th, strong, b, em, label, button, input, textarea, c-wiz, yt-formatted-string, yt-attributed-string, message-content, text-message-content, model-response, user-message, .markdown-body, #kr-renderer, #kr-renderer *, #kindleReader_content, #kindleReader_content *, .kp-notebook-printable, .kcr-reading-area, [id*="kindleReader"] *, .calibre, .calibre *, svg text, svg tspan';
+    `body, :is(p, h1, h2, h3, h4, h5, h6, a, li, td, th, strong, b, em, label, button, input, textarea, c-wiz, yt-formatted-string, yt-attributed-string, message-content, text-message-content, model-response, user-message, .markdown-body)${iconGuard}, div${iconGuard}:not([class*="code"]):not([id^="cloudy-"]), span${iconGuard}:not([class*="token"]), #kr-renderer, #kr-renderer *, #kindleReader_content, #kindleReader_content *, .kp-notebook-printable, .kcr-reading-area, [id*="kindleReader"] *, .calibre, .calibre *, svg text, svg tspan`;
 
   const layoutTarget =
-    'p, li, td, th, blockquote, dd, dt, figcaption, article p, section p, #content-text, yt-attributed-string#content-text, #description-inline-expander, .markdown-body, .markdown-body p, .markdown-body li, message-content, message-content p, text-message-content, model-response, user-message, #kr-renderer p, #kr-renderer div, #kr-renderer span, #kindleReader_content p, #kindleReader_content div, #kindleReader_content span, .kcr-reading-area p, .kcr-reading-area span, [id*="kindleReader"] p, [id*="kindleReader"] span';
+    `:is(p, li, td, th, blockquote, dd, dt, figcaption, article p, section p, #content-text, yt-attributed-string#content-text, #description-inline-expander, .markdown-body, .markdown-body p, .markdown-body li, message-content, message-content p, text-message-content, model-response, user-message)${iconGuard}, #kr-renderer p, #kr-renderer div, #kr-renderer span, #kindleReader_content p, #kindleReader_content div, #kindleReader_content span, .kcr-reading-area p, .kcr-reading-area span, [id*="kindleReader"] p, [id*="kindleReader"] span`;
 
   const universalSizeTarget =
-    'p, li, td, th, blockquote, dd, dt, figcaption, article, section, a, label, yt-formatted-string, yt-attributed-string, message-content, text-message-content, model-response, user-message, .markdown-body, div:not([class*="icon"]):not([class*="symbol"]):not([class*="logo"]):not([id^="cloudy-"]), span:not([class*="icon"]):not([class*="symbol"]):not([class*="logo"]):not([class*="material-icons"]):not([id^="cloudy-"]), #kr-renderer p, #kr-renderer div, #kr-renderer span, #kindleReader_content p, #kindleReader_content div, #kindleReader_content span, .kcr-reading-area p, .kcr-reading-area span';
+    `:is(p, li, td, th, blockquote, dd, dt, figcaption, article, section, a, label, yt-formatted-string, yt-attributed-string, message-content, text-message-content, model-response, user-message, .markdown-body)${iconGuard}, div${iconGuard}:not([class*="logo"]):not([id^="cloudy-"]), span${iconGuard}:not([class*="logo"]):not([id^="cloudy-"]), #kr-renderer p, #kr-renderer div, #kr-renderer span, #kindleReader_content p, #kindleReader_content div, #kindleReader_content span, .kcr-reading-area p, .kcr-reading-area span`;
 
   let layoutRules = "word-break: break-word !important; overflow-wrap: break-word !important; ";
   let paintRules = "font-synthesis: weight style !important; ";
@@ -1269,7 +1364,7 @@ function applyKineticFocus(state, resolved, rootNodes = null) {
     return false;
   }
 
-  function collectTextNodes(node, textNodes = []) {
+   function collectTextNodes(node, textNodes = []) {
     if (!node) return textNodes;
 
     if (node.nodeType === Node.ELEMENT_NODE) {
@@ -1290,11 +1385,24 @@ function applyKineticFocus(state, resolved, rootNodes = null) {
           "code-block",
           "svg",
           "canvas",
+          "mat-icon",
+          "i",
         ].includes(elTag)
       ) {
         return textNodes;
       }
-      if ((node.id || "").startsWith("cloudy-")) {
+      if (
+        (node.id || "").startsWith("cloudy-") ||
+        node.getAttribute("data-cloudy-icon") === "true" ||
+        node.hasAttribute("fonticon") ||
+        node.hasAttribute("data-mat-icon-type") ||
+        node.getAttribute("role") === "img" ||
+        node.getAttribute("aria-hidden") === "true"
+      ) {
+        return textNodes;
+      }
+      const cls = typeof node.className === "string" ? node.className : "";
+      if (cls && /icon|symbol|glyph|ligature|material-icons|material-symbols/i.test(cls)) {
         return textNodes;
       }
     }
@@ -1305,7 +1413,9 @@ function applyKineticFocus(state, resolved, rootNodes = null) {
       if (
         parentEl &&
         !isEditableNode(parentEl) &&
-        !parentEl.closest("cloudy-word, cloudy-focus, code, pre, code-block, .code-block") &&
+        !parentEl.closest(
+          'cloudy-word, cloudy-focus, code, pre, code-block, .code-block, mat-icon, [data-cloudy-icon="true"], [fonticon], [data-mat-icon-type]'
+        ) &&
         ![
           "script",
           "style",
@@ -1318,6 +1428,8 @@ function applyKineticFocus(state, resolved, rootNodes = null) {
           "lotus-focus",
           "code",
           "pre",
+          "mat-icon",
+          "i",
         ].includes(parentTag)
       ) {
         if (node.nodeValue && node.nodeValue.trim() !== "") {
@@ -1339,6 +1451,7 @@ function applyKineticFocus(state, resolved, rootNodes = null) {
 
     return textNodes;
   }
+
 
   const scanTargets =
     rootNodes && rootNodes.length > 0 ? rootNodes : [document.body];
@@ -1530,7 +1643,10 @@ const cloudyObserver = new MutationObserver((mutations) => {
       const rootsArray = Array.from(pendingMutationRoots);
       pendingMutationRoots.clear();
 
-      requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+        if (document.getElementById("cloudy-theme-styles")) {
+          tagIconFontElements(rootsArray);
+        }
         const resolved = resolveActiveLoadout(cachedCloudyState, true);
         let useKinetic = !!cachedCloudyState.kineticFocus;
         if (resolved.isPreset && resolved.loadout && resolved.loadout.kinetic !== undefined) {
@@ -1542,6 +1658,7 @@ const cloudyObserver = new MutationObserver((mutations) => {
         initCloudyObserver();
         isUpdatingDOM = false;
       });
+
     }, 100);
   }
 });
