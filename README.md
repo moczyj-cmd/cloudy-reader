@@ -1,3 +1,6 @@
+<img width="1112" height="881" alt="Pasted image (5)" src="https://github.com/user-attachments/assets/0c62e970-9cf4-4887-b6b0-f4ced00b054c" />
+<img width="895" height="661" alt="Pasted image (2)" src="https://github.com/user-attachments/assets/8d1a4f82-3b1b-4add-840d-be980f5bca34" />
+<img width="1339" height="604" alt="Pasted image" src="https://github.com/user-attachments/assets/08692d07-e775-4d53-b650-f4ab597611f0" />
 # Cloudy Reader
 
 **100% Local, Zero-Telemetry Visual Ergonomics, Typography Suite & Desk Utility for Chromium Browsers.**
