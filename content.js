@@ -20,12 +20,12 @@ let domUpdateTimer = null;
 let isUpdatingDOM = false;
 let pendingMutationRoots = new Set();
 
+let ttsRequestId = 0;
+
 if (isTopFrame && "speechSynthesis" in window) {
   window.speechSynthesis.getVoices();
-  window.speechSynthesis.onvoiceschanged = () => {
-    window.speechSynthesis.getVoices();
-  };
 }
+
 
 const EMOJI_STACK = ", 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji'";
 
@@ -90,68 +90,52 @@ function buildLocalFontFaceCSS(fontObj) {
 }
 
 // -------------------------------------------------------------
-// Cross-Platform Offline Female Text-To-Speech Waterfall
+// Cross-Platform Default-Voice Text-To-Speech (Brave-Safe Async Fallback)
 // -------------------------------------------------------------
 function speakTextLocally(rawText) {
-  if (!isTopFrame || !rawText || !("speechSynthesis" in window)) return;
-  window.speechSynthesis.cancel();
+  const cleanText = String(rawText || "").trim();
+  if (!isTopFrame || !cleanText || !("speechSynthesis" in window)) return;
 
-  const utterance = new SpeechSynthesisUtterance(rawText);
-  const allVoices = window.speechSynthesis.getVoices() || [];
-  let strictlyLocalVoices = allVoices.filter((v) => v.localService === true);
-  if (strictlyLocalVoices.length === 0) {
-    strictlyLocalVoices = allVoices;
+  const synth = window.speechSynthesis;
+  const reqId = ++ttsRequestId;
+
+  synth.cancel();
+  if (synth.paused) {
+    synth.resume();
   }
 
-  if (strictlyLocalVoices.length > 0) {
-    const preferredFemaleNames = [
-      "Microsoft Jenny",
-      "Microsoft Aria",
-      "Microsoft Zira",
-      "Samantha",
-      "Victoria",
-      "Karen",
-      "Fiona",
-      "Moira",
-      "Tessa",
-      "Serena",
-    ];
-    let selectedVoice = null;
+  let hasSpoken = false;
+  const dispatchSpeak = () => {
+    if (hasSpoken || reqId !== ttsRequestId) return;
+    hasSpoken = true;
 
-    for (let i = 0; i < preferredFemaleNames.length; i++) {
-      const target = preferredFemaleNames[i].toLowerCase();
-      selectedVoice = strictlyLocalVoices.find(
-        (v) => v.name && v.name.toLowerCase().includes(target)
-      );
-      if (selectedVoice) break;
+    const utterance = new SpeechSynthesisUtterance(cleanText);
+    const voices = synth.getVoices() || [];
+    const defaultVoice = voices.find((v) => v.default);
+    if (defaultVoice) {
+      utterance.voice = defaultVoice;
     }
+    synth.speak(utterance);
+  };
 
-    if (!selectedVoice) {
-      selectedVoice = strictlyLocalVoices.find(
-        (v) =>
-          v.lang &&
-          v.lang.toLowerCase().startsWith("en") &&
-          v.name &&
-          (v.name.toLowerCase().includes("female") ||
-            v.name.toLowerCase().includes("woman") ||
-            v.name.toLowerCase().includes("zira") ||
-            v.name.toLowerCase().includes("jenny"))
-      );
-    }
-
-    if (!selectedVoice) {
-      selectedVoice =
-        strictlyLocalVoices.find((v) => v.lang && v.lang.toLowerCase().startsWith("en")) ||
-        strictlyLocalVoices[0];
-    }
-
-    if (selectedVoice) {
-      utterance.voice = selectedVoice;
-    }
+  if ((synth.getVoices() || []).length > 0) {
+    setTimeout(dispatchSpeak, 50);
+    return;
   }
 
-  window.speechSynthesis.speak(utterance);
+  const onVoicesReady = () => {
+    clearTimeout(fallbackTimer);
+    setTimeout(dispatchSpeak, 50);
+  };
+
+  const fallbackTimer = setTimeout(() => {
+    synth.removeEventListener("voiceschanged", onVoicesReady);
+    dispatchSpeak();
+  }, 250);
+
+  synth.addEventListener("voiceschanged", onVoicesReady, { once: true });
 }
+
 
 // -------------------------------------------------------------
 // Non-Intrusive 20-Minute Calibration Toast Banner
@@ -815,17 +799,31 @@ function executeAudioState(tilesArray) {
     wave582.start();
   }
 
-  if (freqMode === "4") {
-    const bufferSize = cloudyAudioCtx.sampleRate * 3;
-    const noiseBuffer = cloudyAudioCtx.createBuffer(1, bufferSize, cloudyAudioCtx.sampleRate);
-    const output = noiseBuffer.getChannelData(0);
-    let lastOut = 0.0;
-    for (let i = 0; i < bufferSize; i++) {
-      const white = Math.random() * 2 - 1;
-      output[i] = (lastOut + 0.02 * white) / 1.02;
-      lastOut = output[i];
-      output[i] *= 3.2;
+    if (freqMode === "4") {
+    const bufferSize = cloudyAudioCtx.sampleRate * 5;
+    const fadeSamples = Math.floor(cloudyAudioCtx.sampleRate * 0.15);
+    const noiseBuffer = cloudyAudioCtx.createBuffer(2, bufferSize, cloudyAudioCtx.sampleRate);
+
+    for (let ch = 0; ch < 2; ch++) {
+      const output = noiseBuffer.getChannelData(ch);
+      let lastOut = 0.0;
+
+      for (let i = 0; i < bufferSize; i++) {
+        const white = Math.random() * 2 - 1;
+        lastOut = (lastOut + 0.02 * white) / 1.02;
+        output[i] = lastOut * 3.2;
+      }
+
+      // Seamless loop crossfade so the 5-second wrap has zero audible seam
+      for (let i = 0; i < fadeSamples; i++) {
+        const white = Math.random() * 2 - 1;
+        lastOut = (lastOut + 0.02 * white) / 1.02;
+        const tailSample = lastOut * 3.2;
+        const t = i / fadeSamples;
+        output[i] = tailSample * (1 - t) + output[i] * t;
+      }
     }
+
     brownNoiseNode = cloudyAudioCtx.createBufferSource();
     brownNoiseNode.buffer = noiseBuffer;
     brownNoiseNode.loop = true;
@@ -839,17 +837,6 @@ function executeAudioState(tilesArray) {
     brownNoiseNode.start();
   }
 
-  if (freqMode === "5") {
-    pulseLfoNode = cloudyAudioCtx.createOscillator();
-    pulseLfoGain = cloudyAudioCtx.createGain();
-    pulseLfoNode.type = "sine";
-    pulseLfoNode.frequency.setValueAtTime(0.12, cloudyAudioCtx.currentTime);
-    pulseLfoGain.gain.setValueAtTime(0.006, cloudyAudioCtx.currentTime);
-    pulseLfoNode.connect(pulseLfoGain);
-    pulseLfoGain.connect(mainAudioGain.gain);
-    pulseLfoNode.start();
-  }
-}
 
 // -------------------------------------------------------------
 // Multi-Point + Text-Contrast Background Luma Scanner

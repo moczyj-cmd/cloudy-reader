@@ -26,7 +26,7 @@
           <div class="onboarding-Visual-hint" id="tourHintBox">
             <span class="onboarding-hint-tag" id="tourHintTag">WORKSPACE LAYOUT</span>
             <span class="onboarding-hint-text" id="tourHintText">
-              Left Column: 5 collapsible feature suites • Right Column: Instant toggles, Screen Tinting &amp; Live HUD Inspector.
+              Left Column: 6 collapsible feature suites • Right Column: Instant toggles, Screen Tinting &amp; Live HUD Inspector.
             </span>
           </div>
         </div>
@@ -211,7 +211,11 @@
         <div class="workspace-left">
           <!-- ACCORDION 1: ABOUT CLOUDY READER (Sovereign Manifesto) -->
           <div class="accordion-section" id="accAbout">
-            <div class="accordion-header" data-acc-target="accAbout">
+                     <div
+           class="accordion-header"
+           data-acc-target="accAbout"
+           data-tooltip="About Cloudy Reader: View the air-gapped architecture overview, ergonomic disclaimer, and open-source font license registry."
+         >
               <div class="accordion-title-wrap">
                 <span class="acc-arrow">▸</span>
                 <span class="panel-label">ABOUT CLOUDY READER</span>
@@ -277,7 +281,11 @@
 
           <!-- ACCORDION 2: TYPOGRAPHY SUITE -->
           <div class="accordion-section" id="accTypography">
-            <div class="accordion-header" data-acc-target="accTypography">
+                     <div
+           class="accordion-header"
+           data-acc-target="accTypography"
+           data-tooltip="Typography Suite: Switch across 20 local open-source fonts (Power, Wellness, Tech, Scholar) plus Custom Static Sets and Auto-Match pairs."
+         >
               <div class="accordion-title-wrap">
                 <span class="acc-arrow">▸</span>
                 <span class="panel-label">TYPOGRAPHY SUITE</span>
@@ -647,6 +655,64 @@
             </div>
           </div>
 
+                    <!-- ACCORDION 5: CALCULATOR -->
+          <div class="accordion-section" id="accCalculator">
+            <div
+              class="accordion-header"
+              data-acc-target="accCalculator"
+              data-tooltip="Calculator: Compact local calculator with keyboard support (0-9, +, -, *, /, %, Enter, Backspace, C). Click the display to copy."
+            >
+              <div class="accordion-title-wrap">
+                <span class="acc-arrow">▸</span>
+                <span class="panel-label">CALCULATOR</span>
+              </div>
+            </div>
+
+            <div class="accordion-body">
+                            <div class="calc-container" role="region" aria-label="Calculator">
+                <button
+                  type="button"
+                  class="calc-display"
+                  id="calcDisplay"
+                  aria-label="Calculator readout. Press Enter or Space to copy result."
+                  data-tooltip="Calculator Readout: Click or press Enter/Space while focused to copy the current value to your clipboard."
+                >
+                  <div class="calc-expr" id="calcExpr" aria-hidden="true"></div>
+                  <div class="calc-val" id="calcVal" aria-live="polite" aria-atomic="true">0</div>
+                </button>
+
+                <div class="calc-grid" id="calcGrid">
+                  <button type="button" class="calc-btn calc-fn" data-calc-action="clear" data-calc-key="c" aria-label="Clear">C</button>
+                  <button type="button" class="calc-btn calc-fn" data-calc-action="backspace" data-calc-key="Backspace" aria-label="Backspace">⌫</button>
+                  <button type="button" class="calc-btn calc-fn" data-calc-action="percent" data-calc-key="%" aria-label="Percent">%</button>
+                  <button type="button" class="calc-btn calc-op" data-calc-action="op" data-calc-val="/" data-calc-key="/" aria-label="Divide">÷</button>
+
+                  <button type="button" class="calc-btn" data-calc-action="digit" data-calc-val="7" data-calc-key="7">7</button>
+                  <button type="button" class="calc-btn" data-calc-action="digit" data-calc-val="8" data-calc-key="8">8</button>
+                  <button type="button" class="calc-btn" data-calc-action="digit" data-calc-val="9" data-calc-key="9">9</button>
+                  <button type="button" class="calc-btn calc-op" data-calc-action="op" data-calc-val="*" data-calc-key="*" aria-label="Multiply">×</button>
+
+                  <button type="button" class="calc-btn" data-calc-action="digit" data-calc-val="4" data-calc-key="4">4</button>
+                  <button type="button" class="calc-btn" data-calc-action="digit" data-calc-val="5" data-calc-key="5">5</button>
+                  <button type="button" class="calc-btn" data-calc-action="digit" data-calc-val="6" data-calc-key="6">6</button>
+                  <button type="button" class="calc-btn calc-op" data-calc-action="op" data-calc-val="-" data-calc-key="-" aria-label="Subtract">−</button>
+
+                  <button type="button" class="calc-btn" data-calc-action="digit" data-calc-val="1" data-calc-key="1">1</button>
+                  <button type="button" class="calc-btn" data-calc-action="digit" data-calc-val="2" data-calc-key="2">2</button>
+                  <button type="button" class="calc-btn" data-calc-action="digit" data-calc-val="3" data-calc-key="3">3</button>
+                  <button type="button" class="calc-btn calc-op" data-calc-action="op" data-calc-val="+" data-calc-key="+" aria-label="Add">+</button>
+
+                  <button type="button" class="calc-btn calc-fn" data-calc-action="sign" aria-label="Toggle positive or negative">±</button>
+                  <button type="button" class="calc-btn" data-calc-action="digit" data-calc-val="0" data-calc-key="0">0</button>
+                  <button type="button" class="calc-btn" data-calc-action="decimal" data-calc-key="." aria-label="Decimal point">.</button>
+                  <button type="button" class="calc-btn calc-eq" data-calc-action="equals" data-calc-key="Enter" aria-label="Equals">=</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+
           <!-- ACCORDION 5: AGENDA NOTEBOOK -->
           <div class="accordion-section" id="accNotes">
             <div
@@ -807,15 +873,16 @@
                 </div>
               </div>
 
-              <div class="sensory-row" data-tile-id="tts" data-state="disabled">
+                            <div class="sensory-row" data-tile-id="tts" data-state="disabled">
                 <span class="sensory-name">Text To Speech</span>
                 <div
                   class="sensory-toggle"
-                  data-tooltip="Text To Speech (100% Local Female Voice): Highlight text on any page, right-click, and select 'Read Text Aloud' using offline OS voices."
+                  data-tooltip="Text To Speech: Highlight text on any page, right-click, and select 'Read Text Aloud' using your browser's default voice."
                 >
                   <div class="toggle-knob"></div>
                 </div>
               </div>
+
 
               <div class="sensory-row" data-tile-id="timer" data-state="disabled">
                 <span class="sensory-name">20-Min Eye Timer</span>

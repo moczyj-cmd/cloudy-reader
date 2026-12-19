@@ -95,7 +95,7 @@ const CloudyEngine = {
       title: "Welcome to Absolute Digital Ergonomics",
       body: "Cloudy Reader is a 100% local, zero-telemetry workspace engineered to eliminate optical crowding, eye strain, and harsh screen glare.",
       tag: "WORKSPACE ARCHITECTURE",
-      hint: "Left Column: 5 collapsible feature suites • Right Column: Instant sensory toggles, Screen Tinting & Live HUD Inspector.",
+      hint: "Left Column: 6 collapsible feature suites • Right Column: Instant sensory toggles, Screen Tinting & Live HUD Inspector.",
     },
     {
       badge: "STEP 2 OF 4",
@@ -266,6 +266,7 @@ const CloudyEngine = {
     this.updateDeckCustomButtons();
     this.updateAmbientUI();
     this.initQuickTour();
+    this.initCalculator();
   },
 
   cacheDOM() {
@@ -495,6 +496,214 @@ const CloudyEngine = {
       });
     }
   },
+
+    // Safe, eval()-Free Calculator with Keyboard Support (Active Only While Open)
+  initCalculator() {
+    const accEl = document.getElementById("accCalculator");
+    const displayEl = document.getElementById("calcDisplay");
+    const exprEl = document.getElementById("calcExpr");
+    const valEl = document.getElementById("calcVal");
+    const gridEl = document.getElementById("calcGrid");
+    if (!accEl || !exprEl || !valEl || !gridEl) return;
+
+    const OP_SYMBOLS = { "+": "+", "-": "−", "*": "×", "/": "÷" };
+    const calc = {
+      current: "0",
+      previous: null,
+      operator: null,
+      overwrite: false,
+      exprText: "",
+    };
+
+    const formatNum = (n) => {
+      if (!isFinite(n) || isNaN(n)) return "Error";
+      const rounded = Number(n.toPrecision(12));
+      if (
+        Math.abs(rounded) >= 1e12 ||
+        (Math.abs(rounded) > 0 && Math.abs(rounded) < 1e-7)
+      ) {
+        return rounded.toExponential(5).replace(/\.?0+e/, "e");
+      }
+      return String(rounded);
+    };
+
+    const compute = (a, b, op) => {
+      if (op === "+") return a + b;
+      if (op === "-") return a - b;
+      if (op === "*") return a * b;
+      if (op === "/") return b === 0 ? NaN : a / b;
+      return b;
+    };
+
+    const render = () => {
+      valEl.textContent = calc.current;
+      exprEl.textContent = calc.exprText;
+    };
+
+    const handleAction = (action, val) => {
+      if (action === "clear") {
+        calc.current = "0";
+        calc.previous = null;
+        calc.operator = null;
+        calc.overwrite = false;
+        calc.exprText = "";
+      } else if (action === "digit") {
+        if (calc.overwrite || calc.current === "Error") {
+          calc.current = val;
+          calc.overwrite = false;
+          if (calc.operator === null) calc.exprText = "";
+        } else if (calc.current === "0") {
+          calc.current = val;
+        } else if (calc.current.replace("-", "").length < 14) {
+          calc.current += val;
+        }
+      } else if (action === "decimal") {
+        if (calc.overwrite || calc.current === "Error") {
+          calc.current = "0.";
+          calc.overwrite = false;
+          if (calc.operator === null) calc.exprText = "";
+        } else if (!calc.current.includes(".")) {
+          calc.current += ".";
+        }
+      } else if (action === "backspace") {
+        if (calc.overwrite || calc.current === "Error") {
+          calc.current = "0";
+          calc.overwrite = false;
+        } else {
+          calc.current = calc.current.slice(0, -1);
+          if (!calc.current || calc.current === "-") calc.current = "0";
+        }
+      } else if (action === "sign") {
+        if (calc.current !== "0" && calc.current !== "Error") {
+          calc.current = calc.current.startsWith("-")
+            ? calc.current.slice(1)
+            : "-" + calc.current;
+        }
+      } else if (action === "percent") {
+        if (calc.current !== "Error") {
+          calc.current = formatNum(parseFloat(calc.current) / 100);
+        }
+      } else if (action === "op") {
+        if (calc.current === "Error") return;
+        const curNum = parseFloat(calc.current);
+        if (calc.operator !== null && calc.previous !== null && !calc.overwrite) {
+          const res = compute(calc.previous, curNum, calc.operator);
+          const formatted = formatNum(res);
+          calc.current = formatted;
+          if (formatted === "Error") {
+            calc.previous = null;
+            calc.operator = null;
+            calc.exprText = "";
+            calc.overwrite = true;
+            render();
+            return;
+          }
+          calc.previous = parseFloat(formatted);
+        } else {
+          calc.previous = curNum;
+        }
+        calc.operator = val;
+        calc.overwrite = true;
+        calc.exprText = formatNum(calc.previous) + " " + OP_SYMBOLS[val];
+      } else if (action === "equals") {
+        if (calc.operator === null || calc.previous === null || calc.current === "Error") {
+          return;
+        }
+        const curNum = parseFloat(calc.current);
+        const res = compute(calc.previous, curNum, calc.operator);
+        calc.exprText =
+          formatNum(calc.previous) +
+          " " +
+          OP_SYMBOLS[calc.operator] +
+          " " +
+          formatNum(curNum) +
+          " =";
+        calc.current = formatNum(res);
+        calc.previous = null;
+        calc.operator = null;
+        calc.overwrite = true;
+      }
+      render();
+    };
+
+    const flashKey = (keyStr) => {
+      const btn = gridEl.querySelector('.calc-btn[data-calc-key="' + keyStr + '"]');
+      if (!btn) return;
+      btn.classList.add("key-flash");
+      setTimeout(() => btn.classList.remove("key-flash"), 120);
+    };
+
+    gridEl.querySelectorAll(".calc-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        btn.blur();
+        handleAction(
+          btn.getAttribute("data-calc-action"),
+          btn.getAttribute("data-calc-val")
+        );
+      });
+    });
+
+    if (displayEl) {
+      displayEl.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (e.detail > 0) displayEl.blur();
+        if (!calc.current || calc.current === "Error") return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(calc.current).catch(() => {});
+        }
+        this.flashHUDAlert(
+          '<span class="hud-header">COPIED: <span class="hud-font-name">' +
+            this.escapeHTML(calc.current) +
+            '</span></span><span class="hud-lore">Calculator result copied to clipboard.</span>'
+        );
+      });
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (!accEl.classList.contains("open")) return;
+      const tag = document.activeElement ? document.activeElement.tagName : "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+            if (document.activeElement === displayEl && (e.key === "Enter" || e.key === " ")) {
+        return;
+      }
+
+
+      if (e.key >= "0" && e.key <= "9") {
+        e.preventDefault();
+        handleAction("digit", e.key);
+        flashKey(e.key);
+      } else if (e.key === ".") {
+        e.preventDefault();
+        handleAction("decimal");
+        flashKey(".");
+      } else if (["+", "-", "*", "/"].includes(e.key)) {
+        e.preventDefault();
+        handleAction("op", e.key);
+        flashKey(e.key);
+      } else if (e.key === "%") {
+        e.preventDefault();
+        handleAction("percent");
+        flashKey("%");
+      } else if (e.key === "Enter" || e.key === "=") {
+        e.preventDefault();
+        handleAction("equals");
+        flashKey("Enter");
+      } else if (e.key === "Backspace") {
+        e.preventDefault();
+        handleAction("backspace");
+        flashKey("Backspace");
+      } else if (e.key === "c" || e.key === "C" || e.key === "Delete" || e.key === "Escape") {
+        e.preventDefault();
+        handleAction("clear");
+        flashKey("c");
+      }
+    });
+
+    render();
+  },
+
 
   // Calm Live System Clock (Seconds Removed for Zero Distraction)
   startLiveHudClock() {
@@ -771,25 +980,53 @@ const CloudyEngine = {
     return ["aA", String(matrix[0]), String(matrix[1]), String(matrix[2])];
   },
 
-  setHUDText(htmlText, mode = false, scrollLore = false, durationSec = 20) {
+    setHUDText(htmlText, mode = false, scrollLore = false, durationSec = 20) {
     document.querySelectorAll(".disclaimer").forEach((container) => {
       const marquee = container.querySelector(".marquee-content");
+      const marqueeBox = container.querySelector(".marquee-container");
       if (marquee) {
         marquee.innerHTML = htmlText;
         marquee.classList.remove("no-scroll", "scroll-lore", "scroll-agenda");
         container.classList.remove("active-tooltip", "pinned-agenda");
+        marquee.style.removeProperty("--hud-scroll-y");
+
+        const hasBox = marqueeBox && marqueeBox.clientHeight > 0;
+        const rawOverflow = hasBox
+          ? Math.ceil(marquee.scrollHeight - marqueeBox.clientHeight)
+          : 0;
 
         if (mode === "agenda") {
           container.classList.add("pinned-agenda");
-          marquee.style.setProperty("--agenda-scroll-duration", String(durationSec || 20) + "s");
-          marquee.classList.add(scrollLore ? "scroll-agenda" : "no-scroll");
+          if (hasBox ? rawOverflow > 2 : scrollLore) {
+            marquee.classList.add("scroll-agenda");
+            const finalOverflow = hasBox
+              ? Math.max(rawOverflow, Math.ceil(marquee.scrollHeight - marqueeBox.clientHeight))
+              : 0;
+            if (finalOverflow > 0) {
+              marquee.style.setProperty("--hud-scroll-y", "-" + (finalOverflow + 6) + "px");
+            }
+            marquee.style.setProperty("--agenda-scroll-duration", String(durationSec || 20) + "s");
+          } else {
+            marquee.classList.add("no-scroll");
+          }
         } else if (mode) {
           container.classList.add("active-tooltip");
-          marquee.classList.add(scrollLore ? "scroll-lore" : "no-scroll");
+          if (hasBox ? rawOverflow > 2 : scrollLore) {
+            marquee.classList.add("scroll-lore");
+            const finalOverflow = hasBox
+              ? Math.max(rawOverflow, Math.ceil(marquee.scrollHeight - marqueeBox.clientHeight))
+              : 0;
+            if (finalOverflow > 0) {
+              marquee.style.setProperty("--hud-scroll-y", "-" + (finalOverflow + 6) + "px");
+            }
+          } else {
+            marquee.classList.add("no-scroll");
+          }
         }
       }
     });
   },
+
 
   flashHUDAlert(htmlText) {
     this.setHUDText(htmlText, true, false);

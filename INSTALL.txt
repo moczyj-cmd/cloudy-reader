@@ -1,0 +1,22 @@
+CLOUDY READER (v1.9.0) — QUICK INSTALL GUIDE
+============================================
+
+Cloudy Reader is a 100% local, zero-telemetry Chromium extension.
+No installer or executable is required.
+
+HOW TO INSTALL (Chrome, Brave, Edge, Arc, Vivaldi):
+1. Move this unzipped "cloudy-reader" folder somewhere permanent
+   (e.g., Documents/cloudy-reader). Do not delete it after installing.
+2. Open your browser and navigate to:
+   - Chrome: chrome://extensions
+   - Brave:  brave://extensions
+   - Edge:   edge://extensions
+3. Turn ON "Developer mode" (switch in the top-right corner).
+4. Click "Load unpacked" and select this "cloudy-reader" folder.
+5. Click the puzzle-piece icon in your browser toolbar and pin Cloudy Reader.
+
+TIPS:
+- Refresh any already-open webpage (F5) once after installing.
+- Click the "?" button in the top-right of Cloudy Reader for a quick tour.
+- View full privacy policy and open-source font licenses inside
+  "About Cloudy Reader" -> "View Legal, ADA, Privacy & Font Licenses".
