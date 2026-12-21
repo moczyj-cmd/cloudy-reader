@@ -1,7 +1,9 @@
 <img width="653" height="540" alt="Screenshot 2026-12-20 193111" src="https://github.com/user-attachments/assets/57b642b3-ab0b-4aaf-971d-98866a2da845" />
+<img width="1556" height="1197" alt="Screenshot 2026-12-20 194904" src="https://github.com/user-attachments/assets/3ecf6da0-830c-4b30-a6cb-0f919e5c3079" />
 <img width="1112" height="881" alt="Pasted image (5)" src="https://github.com/user-attachments/assets/0c62e970-9cf4-4887-b6b0-f4ced00b054c" />
 <img width="651" height="534" alt="Screenshot 2026-12-20 193333" src="https://github.com/user-attachments/assets/d1fc3aef-b9b4-4c7f-a740-c1015fa05046" />
-<img width="1339" height="604" alt="Pasted image" src="https://github.com/user-attachments/assets/08692d07-e775-4d53-b650-f4ab597611f0" />
+
+
 # Cloudy Reader
 
 **100% Local, Zero-Telemetry Visual Ergonomics, Typography Suite & Desk Utility for Chromium Browsers.**
