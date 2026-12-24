@@ -77,9 +77,22 @@ const DEFAULT_JOURNAL_TABS = [
   { id: 2, title: "Study Notes", content: "" },
 ];
 
-const THEME_ID_MAP = ["", "studio-pro", "green", "purple", "dark", "orange", "blue"];
+const THEME_ID_MAP = [
+  "",
+  "studio-pro",
+  "green",
+  "purple",
+  "dark",
+  "orange",
+  "blue",
+];
 const TINT_MODES = ["off", "red", "amber", "blackout"];
-const TINT_LABELS = { off: "Off", red: "Red", amber: "Amber", blackout: "Blackout" };
+const TINT_LABELS = {
+  off: "Off",
+  red: "Red",
+  amber: "Amber",
+  blackout: "Blackout",
+};
 const MAX_NOTES_CHARS = 2000;
 const MAX_JOURNAL_TABS = 15;
 
@@ -100,9 +113,9 @@ const CloudyEngine = {
     {
       badge: "STEP 2 OF 4",
       title: "Master Typography & Curated Suits",
-      body: "Browse 20 professional open-source fonts categorized into Power, Wellness, Tech, and Scholar suites, plus Custom Static Sets and Auto-Match pairs.",
+      body: "Many sites still default to legacy typefaces built for 1990s low-DPI CRTs. Cloudy Reader replaces them with 20 local .woff2 open-source fonts (Power, Wellness, Tech, Scholar) plus Custom Static Sets and Auto-Match pairs—100% local, zero outbound telemetry.",
       tag: "TYPOGRAPHY SUITE",
-      hint: "Hover over any font button in the Roster to read its full typographic history and legibility science instantly inside the live HUD.",
+      hint: "Hover over any font button for legibility notes; optical smoothing and local .woff2 files keep rendering sharp on high-DPI displays.",
     },
     {
       badge: "STEP 3 OF 4",
@@ -271,23 +284,39 @@ const CloudyEngine = {
 
   cacheDOM() {
     this.nodes.kineticFocusRow = document.getElementById("kineticFocusRow");
-    this.nodes.adaptiveContrastRow = document.getElementById("adaptiveContrastRow");
-    this.nodes.fontSizeControlRow = document.getElementById("fontSizeControlRow");
+    this.nodes.adaptiveContrastRow = document.getElementById(
+      "adaptiveContrastRow",
+    );
+    this.nodes.fontSizeControlRow =
+      document.getElementById("fontSizeControlRow");
     this.nodes.kineticFocusBtn = document.getElementById("kineticFocusBtn");
-    this.nodes.adaptiveContrastBtn = document.getElementById("adaptiveContrastBtn");
+    this.nodes.adaptiveContrastBtn = document.getElementById(
+      "adaptiveContrastBtn",
+    );
     this.nodes.fontModeCycleBtn = document.getElementById("fontModeCycleBtn");
-    this.nodes.createCustomSetBtn = document.getElementById("createCustomSetBtn");
+    this.nodes.createCustomSetBtn =
+      document.getElementById("createCustomSetBtn");
 
-    this.nodes.accordionSections = document.querySelectorAll(".accordion-section");
-    this.nodes.accordionHeaders = document.querySelectorAll(".accordion-header[data-acc-target]");
-    this.nodes.lampQuickBtns = document.querySelectorAll(".lamp-quick-btn[data-lamp-Quick]");
+    this.nodes.accordionSections =
+      document.querySelectorAll(".accordion-section");
+    this.nodes.accordionHeaders = document.querySelectorAll(
+      ".accordion-header[data-acc-target]",
+    );
+    this.nodes.lampQuickBtns = document.querySelectorAll(
+      ".lamp-quick-btn[data-lamp-Quick]",
+    );
 
     this.nodes.journalTabsList = document.getElementById("journalTabsList");
     this.nodes.journalAddTabBtn = document.getElementById("journalAddTabBtn");
     this.nodes.journalExpandBtn = document.getElementById("journalExpandBtn");
-    this.nodes.journalTabTitleInput = document.getElementById("journalTabTitleInput");
-    this.nodes.journalExportMdBtn = document.getElementById("journalExportMdBtn");
-    this.nodes.journalDeleteTabBtn = document.getElementById("journalDeleteTabBtn");
+    this.nodes.journalTabTitleInput = document.getElementById(
+      "journalTabTitleInput",
+    );
+    this.nodes.journalExportMdBtn =
+      document.getElementById("journalExportMdBtn");
+    this.nodes.journalDeleteTabBtn = document.getElementById(
+      "journalDeleteTabBtn",
+    );
     this.nodes.cloudyNotesArea = document.getElementById("cloudyNotesArea");
     this.nodes.notesCharCount = document.getElementById("notesCharCount");
     this.nodes.notesHudToggleBtn = document.getElementById("notesHudToggleBtn");
@@ -295,7 +324,8 @@ const CloudyEngine = {
 
     this.nodes.themePrev = document.getElementById("themePrev");
     this.nodes.themeNext = document.getElementById("themeNext");
-    this.nodes.activeThemeDisplay = document.getElementById("activeThemeDisplay");
+    this.nodes.activeThemeDisplay =
+      document.getElementById("activeThemeDisplay");
 
     this.nodes.customSetPrev = document.getElementById("customSetPrev");
     this.nodes.customSetNext = document.getElementById("customSetNext");
@@ -349,7 +379,9 @@ const CloudyEngine = {
     this.nodes.folderTabs = document.querySelectorAll(".folder-tab");
     this.nodes.fontRosters = document.querySelectorAll(".font-roster");
     this.nodes.fontBtns = document.querySelectorAll(".font-btn");
-    this.nodes.sensoryRows = document.querySelectorAll(".sensory-row[data-tile-id]");
+    this.nodes.sensoryRows = document.querySelectorAll(
+      ".sensory-row[data-tile-id]",
+    );
     this.nodes.hzReadout = document.getElementById("hzReadout");
 
     this.nodes.ambientToggle = document.getElementById("ambientToggle");
@@ -362,7 +394,9 @@ const CloudyEngine = {
     this.nodes.kitchenBg = document.getElementById("kitchenBg");
     this.nodes.lampClickLayers = document.querySelectorAll(".lamp-click-layer");
     this.nodes.ambientExpandBtn = document.getElementById("ambientExpandBtn");
-    this.nodes.ambientFullScreenBtn = document.getElementById("ambientFullScreenBtn");
+    this.nodes.ambientFullScreenBtn = document.getElementById(
+      "ambientFullScreenBtn",
+    );
 
     this.nodes.btnGreenCycle = document.getElementById("btnGreenCycle");
     this.nodes.btnGreenStatic = document.getElementById("btnGreenStatic");
@@ -413,17 +447,22 @@ const CloudyEngine = {
       const stepData = this.tourSteps[idx];
       if (!stepData) return;
 
-      if (this.nodes.tourStepBadge) this.nodes.tourStepBadge.textContent = stepData.badge;
-      if (this.nodes.tourTitle) this.nodes.tourTitle.textContent = stepData.title;
+      if (this.nodes.tourStepBadge)
+        this.nodes.tourStepBadge.textContent = stepData.badge;
+      if (this.nodes.tourTitle)
+        this.nodes.tourTitle.textContent = stepData.title;
       if (this.nodes.tourBody) this.nodes.tourBody.textContent = stepData.body;
-      if (this.nodes.tourHintTag) this.nodes.tourHintTag.textContent = stepData.tag;
-      if (this.nodes.tourHintText) this.nodes.tourHintText.textContent = stepData.hint;
+      if (this.nodes.tourHintTag)
+        this.nodes.tourHintTag.textContent = stepData.tag;
+      if (this.nodes.tourHintText)
+        this.nodes.tourHintText.textContent = stepData.hint;
 
       if (this.nodes.tourPrevBtn) {
         this.nodes.tourPrevBtn.disabled = idx === 0;
       }
       if (this.nodes.tourNextBtn) {
-        this.nodes.tourNextBtn.textContent = idx === this.tourSteps.length - 1 ? "Finish ✓" : "Next →";
+        this.nodes.tourNextBtn.textContent =
+          idx === this.tourSteps.length - 1 ? "Finish ✓" : "Next →";
       }
 
       const dots = this.nodes.onboardingOverlay.querySelectorAll(".tour-dot");
@@ -497,7 +536,7 @@ const CloudyEngine = {
     }
   },
 
-    // Safe, eval()-Free Calculator with Keyboard Support (Active Only While Open)
+  // Safe, eval()-Free Calculator with Keyboard Support (Active Only While Open)
   initCalculator() {
     const accEl = document.getElementById("accCalculator");
     const displayEl = document.getElementById("calcDisplay");
@@ -586,7 +625,11 @@ const CloudyEngine = {
       } else if (action === "op") {
         if (calc.current === "Error") return;
         const curNum = parseFloat(calc.current);
-        if (calc.operator !== null && calc.previous !== null && !calc.overwrite) {
+        if (
+          calc.operator !== null &&
+          calc.previous !== null &&
+          !calc.overwrite
+        ) {
           const res = compute(calc.previous, curNum, calc.operator);
           const formatted = formatNum(res);
           calc.current = formatted;
@@ -606,7 +649,11 @@ const CloudyEngine = {
         calc.overwrite = true;
         calc.exprText = formatNum(calc.previous) + " " + OP_SYMBOLS[val];
       } else if (action === "equals") {
-        if (calc.operator === null || calc.previous === null || calc.current === "Error") {
+        if (
+          calc.operator === null ||
+          calc.previous === null ||
+          calc.current === "Error"
+        ) {
           return;
         }
         const curNum = parseFloat(calc.current);
@@ -627,7 +674,9 @@ const CloudyEngine = {
     };
 
     const flashKey = (keyStr) => {
-      const btn = gridEl.querySelector('.calc-btn[data-calc-key="' + keyStr + '"]');
+      const btn = gridEl.querySelector(
+        '.calc-btn[data-calc-key="' + keyStr + '"]',
+      );
       if (!btn) return;
       btn.classList.add("key-flash");
       setTimeout(() => btn.classList.remove("key-flash"), 120);
@@ -639,7 +688,7 @@ const CloudyEngine = {
         btn.blur();
         handleAction(
           btn.getAttribute("data-calc-action"),
-          btn.getAttribute("data-calc-val")
+          btn.getAttribute("data-calc-val"),
         );
       });
     });
@@ -655,7 +704,7 @@ const CloudyEngine = {
         this.flashHUDAlert(
           '<span class="hud-header">COPIED: <span class="hud-font-name">' +
             this.escapeHTML(calc.current) +
-            '</span></span><span class="hud-lore">Calculator result copied to clipboard.</span>'
+            '</span></span><span class="hud-lore">Calculator result copied to clipboard.</span>',
         );
       });
     }
@@ -665,10 +714,12 @@ const CloudyEngine = {
       const tag = document.activeElement ? document.activeElement.tagName : "";
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
-            if (document.activeElement === displayEl && (e.key === "Enter" || e.key === " ")) {
+      if (
+        document.activeElement === displayEl &&
+        (e.key === "Enter" || e.key === " ")
+      ) {
         return;
       }
-
 
       if (e.key >= "0" && e.key <= "9") {
         e.preventDefault();
@@ -694,7 +745,12 @@ const CloudyEngine = {
         e.preventDefault();
         handleAction("backspace");
         flashKey("Backspace");
-      } else if (e.key === "c" || e.key === "C" || e.key === "Delete" || e.key === "Escape") {
+      } else if (
+        e.key === "c" ||
+        e.key === "C" ||
+        e.key === "Delete" ||
+        e.key === "Escape"
+      ) {
         e.preventDefault();
         handleAction("clear");
         flashKey("c");
@@ -704,14 +760,26 @@ const CloudyEngine = {
     render();
   },
 
-
   // Calm Live System Clock (Seconds Removed for Zero Distraction)
   startLiveHudClock() {
     const updateClock = () => {
       if (!this.nodes.hudClockReadout) return;
       const now = new Date();
       const days = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
-      const months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+      const months = [
+        "JAN",
+        "FEB",
+        "MAR",
+        "APR",
+        "MAY",
+        "JUN",
+        "JUL",
+        "AUG",
+        "SEP",
+        "OCT",
+        "NOV",
+        "DEC",
+      ];
       let hours = now.getHours();
       const ampm = hours >= 12 ? "PM" : "AM";
       hours = hours % 12;
@@ -794,15 +862,23 @@ const CloudyEngine = {
   },
 
   ensureJournalTabsInitialized() {
-    if (!Array.isArray(this.state.journalTabs) || this.state.journalTabs.length === 0) {
-      const migratedContent = (this.state.userNotes || "").substring(0, MAX_NOTES_CHARS);
+    if (
+      !Array.isArray(this.state.journalTabs) ||
+      this.state.journalTabs.length === 0
+    ) {
+      const migratedContent = (this.state.userNotes || "").substring(
+        0,
+        MAX_NOTES_CHARS,
+      );
       this.state.journalTabs = [
         { id: 1, title: "Daily Agenda", content: migratedContent },
         { id: 2, title: "Study Notes", content: "" },
       ];
       this.state.activeJournalTabId = 1;
     }
-    const found = this.state.journalTabs.find((t) => t.id === this.state.activeJournalTabId);
+    const found = this.state.journalTabs.find(
+      (t) => t.id === this.state.activeJournalTabId,
+    );
     if (!found) {
       this.state.activeJournalTabId = this.state.journalTabs[0].id;
     }
@@ -811,8 +887,9 @@ const CloudyEngine = {
   getActiveJournalTab() {
     this.ensureJournalTabsInitialized();
     return (
-      this.state.journalTabs.find((t) => t.id === this.state.activeJournalTabId) ||
-      this.state.journalTabs[0]
+      this.state.journalTabs.find(
+        (t) => t.id === this.state.activeJournalTabId,
+      ) || this.state.journalTabs[0]
     );
   },
 
@@ -825,8 +902,12 @@ const CloudyEngine = {
       this.state.journalTabs.forEach((tab, index) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "journal-ear-tab" + (tab.id === activeTab.id ? " active" : "");
-        btn.textContent = tab.title && tab.title.trim() ? tab.title.trim() : "Tab " + (index + 1);
+        btn.className =
+          "journal-ear-tab" + (tab.id === activeTab.id ? " active" : "");
+        btn.textContent =
+          tab.title && tab.title.trim()
+            ? tab.title.trim()
+            : "Tab " + (index + 1);
         btn.addEventListener("click", (e) => {
           e.stopPropagation();
           this.state.activeJournalTabId = tab.id;
@@ -835,7 +916,9 @@ const CloudyEngine = {
             this.restoreDefaultHUD();
           }
           if (typeof chrome !== "undefined" && chrome.storage) {
-            chrome.storage.local.set({ CloudyReader_ActiveManifest: this.state });
+            chrome.storage.local.set({
+              CloudyReader_ActiveManifest: this.state,
+            });
           }
         });
         this.nodes.journalTabsList.appendChild(btn);
@@ -843,7 +926,8 @@ const CloudyEngine = {
     }
 
     if (this.nodes.journalAddTabBtn) {
-      this.nodes.journalAddTabBtn.disabled = this.state.journalTabs.length >= MAX_JOURNAL_TABS;
+      this.nodes.journalAddTabBtn.disabled =
+        this.state.journalTabs.length >= MAX_JOURNAL_TABS;
     }
     if (this.nodes.journalTabTitleInput) {
       this.nodes.journalTabTitleInput.value = activeTab.title || "";
@@ -868,13 +952,17 @@ const CloudyEngine = {
     if (!this.nodes.notesHudToggleBtn) return;
     const isPinned = !!this.state.notesInHud;
     this.nodes.notesHudToggleBtn.classList.toggle("active", isPinned);
-    this.nodes.notesHudToggleBtn.textContent = isPinned ? "Remove from HUD?" : "Display in HUD?";
+    this.nodes.notesHudToggleBtn.textContent = isPinned
+      ? "Remove from HUD?"
+      : "Display in HUD?";
   },
 
   exportActiveTabToMarkdown() {
     const activeTab = this.getActiveJournalTab();
     const rawTitle =
-      activeTab.title && activeTab.title.trim() ? activeTab.title.trim() : "Agenda-Note";
+      activeTab.title && activeTab.title.trim()
+        ? activeTab.title.trim()
+        : "Agenda-Note";
     let safeFileName = rawTitle.toLowerCase().replace(/[^a-z0-9-_]+/g, "-");
     while (safeFileName.startsWith("-")) {
       safeFileName = safeFileName.substring(1);
@@ -911,7 +999,7 @@ const CloudyEngine = {
     this.flashHUDAlert(
       '<span class="hud-header">EXPORTED: <span class="hud-font-name">' +
         this.escapeHTML(safeFileName) +
-        '.md</span></span><span class="hud-lore">Markdown file saved locally—ready for compatible journaling software.</span>'
+        '.md</span></span><span class="hud-lore">Markdown file saved locally—ready for compatible journaling software.</span>',
     );
   },
 
@@ -919,7 +1007,9 @@ const CloudyEngine = {
     if (this.state.notesInHud) {
       const activeTab = this.getActiveJournalTab();
       const tabTitle =
-        activeTab.title && activeTab.title.trim() ? activeTab.title.trim() : "Agenda Notebook";
+        activeTab.title && activeTab.title.trim()
+          ? activeTab.title.trim()
+          : "Agenda Notebook";
       const rawNotes =
         activeTab.content && activeTab.content.trim()
           ? activeTab.content.trim()
@@ -929,7 +1019,10 @@ const CloudyEngine = {
       const lineCount = rawNotes.split("\n").length;
       const shouldScroll = rawNotes.length > 135 || lineCount > 4;
       const effectiveChars = Math.max(rawNotes.length, lineCount * 34);
-      const calmDurationSec = Math.max(20, Math.round((effectiveChars / 260) * 20));
+      const calmDurationSec = Math.max(
+        20,
+        Math.round((effectiveChars / 260) * 20),
+      );
 
       this.setHUDText(
         '<span class="hud-header">AGENDA: <span class="hud-font-name">' +
@@ -939,7 +1032,7 @@ const CloudyEngine = {
           "</span>",
         "agenda",
         shouldScroll,
-        calmDurationSec
+        calmDurationSec,
       );
     } else {
       this.setHUDText(this.originalDisclaimerText, false, false, 20);
@@ -950,7 +1043,12 @@ const CloudyEngine = {
     if (themeId === "emerald") return "green";
     if (themeId === "amethyst") return "purple";
     if (themeId === "papaya") return "orange";
-    if (["blue", "studio-pro", "green", "purple", "dark", "orange"].includes(themeId)) return themeId;
+    if (
+      ["blue", "studio-pro", "green", "purple", "dark", "orange"].includes(
+        themeId,
+      )
+    )
+      return themeId;
     return "blue";
   },
 
@@ -965,13 +1063,21 @@ const CloudyEngine = {
   },
 
   updateTypoControlRows(kineticVal, contrastVal) {
-    const kActive = kineticVal !== undefined ? kineticVal : this.state.kineticFocus;
-    const cActive = contrastVal !== undefined ? contrastVal : this.state.adaptiveContrast;
+    const kActive =
+      kineticVal !== undefined ? kineticVal : this.state.kineticFocus;
+    const cActive =
+      contrastVal !== undefined ? contrastVal : this.state.adaptiveContrast;
     if (this.nodes.kineticFocusRow) {
-      this.nodes.kineticFocusRow.setAttribute("data-state", kActive ? "enabled" : "disabled");
+      this.nodes.kineticFocusRow.setAttribute(
+        "data-state",
+        kActive ? "enabled" : "disabled",
+      );
     }
     if (this.nodes.adaptiveContrastRow) {
-      this.nodes.adaptiveContrastRow.setAttribute("data-state", cActive ? "enabled" : "disabled");
+      this.nodes.adaptiveContrastRow.setAttribute(
+        "data-state",
+        cActive ? "enabled" : "disabled",
+      );
     }
   },
 
@@ -980,7 +1086,7 @@ const CloudyEngine = {
     return ["aA", String(matrix[0]), String(matrix[1]), String(matrix[2])];
   },
 
-    setHUDText(htmlText, mode = false, scrollLore = false, durationSec = 20) {
+  setHUDText(htmlText, mode = false, scrollLore = false, durationSec = 20) {
     document.querySelectorAll(".disclaimer").forEach((container) => {
       const marquee = container.querySelector(".marquee-content");
       const marqueeBox = container.querySelector(".marquee-container");
@@ -1000,12 +1106,21 @@ const CloudyEngine = {
           if (hasBox ? rawOverflow > 2 : scrollLore) {
             marquee.classList.add("scroll-agenda");
             const finalOverflow = hasBox
-              ? Math.max(rawOverflow, Math.ceil(marquee.scrollHeight - marqueeBox.clientHeight))
+              ? Math.max(
+                  rawOverflow,
+                  Math.ceil(marquee.scrollHeight - marqueeBox.clientHeight),
+                )
               : 0;
             if (finalOverflow > 0) {
-              marquee.style.setProperty("--hud-scroll-y", "-" + (finalOverflow + 6) + "px");
+              marquee.style.setProperty(
+                "--hud-scroll-y",
+                "-" + (finalOverflow + 6) + "px",
+              );
             }
-            marquee.style.setProperty("--agenda-scroll-duration", String(durationSec || 20) + "s");
+            marquee.style.setProperty(
+              "--agenda-scroll-duration",
+              String(durationSec || 20) + "s",
+            );
           } else {
             marquee.classList.add("no-scroll");
           }
@@ -1014,10 +1129,16 @@ const CloudyEngine = {
           if (hasBox ? rawOverflow > 2 : scrollLore) {
             marquee.classList.add("scroll-lore");
             const finalOverflow = hasBox
-              ? Math.max(rawOverflow, Math.ceil(marquee.scrollHeight - marqueeBox.clientHeight))
+              ? Math.max(
+                  rawOverflow,
+                  Math.ceil(marquee.scrollHeight - marqueeBox.clientHeight),
+                )
               : 0;
             if (finalOverflow > 0) {
-              marquee.style.setProperty("--hud-scroll-y", "-" + (finalOverflow + 6) + "px");
+              marquee.style.setProperty(
+                "--hud-scroll-y",
+                "-" + (finalOverflow + 6) + "px",
+              );
             }
           } else {
             marquee.classList.add("no-scroll");
@@ -1026,7 +1147,6 @@ const CloudyEngine = {
       }
     });
   },
-
 
   flashHUDAlert(htmlText) {
     this.setHUDText(htmlText, true, false);
@@ -1042,15 +1162,25 @@ const CloudyEngine = {
     if (idx === 21 || idx === 22) {
       const setNum = idx - 20;
       const setData = this.state["static" + setNum] || {};
-      const setName = setData.name && setData.name.trim() ? setData.name : "Set " + setNum;
+      const setName =
+        setData.name && setData.name.trim() ? setData.name : "Set " + setNum;
       const fontLabel = this.customFonts[setData.font || 0] || "Native UI";
-      const sizeLabel = setData.size > 0 ? "Size: " + setData.size : "Default Size";
+      const sizeLabel =
+        setData.size > 0 ? "Size: " + setData.size : "Default Size";
       const tintVal = setData.tintIntensity || 0;
       const tintLabel =
-        setData.tint && setData.tint !== "off" ? " | " + tintVal + "% " + setData.tint : "";
+        setData.tint && setData.tint !== "off"
+          ? " | " + tintVal + "% " + setData.tint
+          : "";
       const contrastLabel = setData.contrast ? " | Adaptive Contrast" : "";
       const kineticLabel = setData.kinetic ? " | Kinetic Focus" : "";
-      const loreStr = fontLabel + " • " + sizeLabel + tintLabel + contrastLabel + kineticLabel;
+      const loreStr =
+        fontLabel +
+        " • " +
+        sizeLabel +
+        tintLabel +
+        contrastLabel +
+        kineticLabel;
 
       this.setHUDText(
         '<span class="hud-header">INFO: <span class="hud-font-name">Custom Set ' +
@@ -1061,14 +1191,16 @@ const CloudyEngine = {
           loreStr +
           "</span>",
         true,
-        loreStr.length > 95
+        loreStr.length > 95,
       );
       return;
     }
 
     if (idx === 23 || idx === 24) {
       const amNum = idx - 22;
-      const amData = this.state["autoMatch" + amNum] || DEFAULT_AUTOMATCH_SETS["autoMatch" + amNum];
+      const amData =
+        this.state["autoMatch" + amNum] ||
+        DEFAULT_AUTOMATCH_SETS["autoMatch" + amNum];
       const lightName = amData.light.name || "Light";
       const darkName = amData.dark.name || "Dark";
       const lightFont = this.customFonts[amData.light.font || 0] || "Native UI";
@@ -1097,7 +1229,7 @@ const CloudyEngine = {
           loreStr +
           "</span>",
         true,
-        loreStr.length > 95
+        loreStr.length > 95,
       );
       return;
     }
@@ -1114,38 +1246,51 @@ const CloudyEngine = {
         story +
         "</span>",
       true,
-      story.length > 95
+      story.length > 95,
     );
   },
 
   updateDeckCustomButtons() {
     if (this.nodes.deckStaticName1) {
       const s1Name =
-        this.state.static1 && this.state.static1.name ? this.state.static1.name.trim() : "";
+        this.state.static1 && this.state.static1.name
+          ? this.state.static1.name.trim()
+          : "";
       this.nodes.deckStaticName1.textContent = s1Name || "Set 1";
     }
     if (this.nodes.deckStaticName2) {
       const s2Name =
-        this.state.static2 && this.state.static2.name ? this.state.static2.name.trim() : "";
+        this.state.static2 && this.state.static2.name
+          ? this.state.static2.name.trim()
+          : "";
       this.nodes.deckStaticName2.textContent = s2Name || "Set 2";
     }
 
     const amNum = this.state.activeDeckAutoMatch || 1;
-    const amData = this.state["autoMatch" + amNum] || DEFAULT_AUTOMATCH_SETS["autoMatch" + amNum];
+    const amData =
+      this.state["autoMatch" + amNum] ||
+      DEFAULT_AUTOMATCH_SETS["autoMatch" + amNum];
 
     if (this.nodes.deckAmSetLabel) {
       this.nodes.deckAmSetLabel.textContent = "AUTO-MATCH " + amNum;
     }
     if (this.nodes.autoMatchDeckBtn) {
-      this.nodes.autoMatchDeckBtn.setAttribute("data-font-idx", String(22 + amNum));
+      this.nodes.autoMatchDeckBtn.setAttribute(
+        "data-font-idx",
+        String(22 + amNum),
+      );
     }
     if (this.nodes.amDeckLightName && amData.light) {
       this.nodes.amDeckLightName.textContent =
-        amData.light.name && amData.light.name.trim() ? amData.light.name.trim() : "Light";
+        amData.light.name && amData.light.name.trim()
+          ? amData.light.name.trim()
+          : "Light";
     }
     if (this.nodes.amDeckDarkName && amData.dark) {
       this.nodes.amDeckDarkName.textContent =
-        amData.dark.name && amData.dark.name.trim() ? amData.dark.name.trim() : "Dark";
+        amData.dark.name && amData.dark.name.trim()
+          ? amData.dark.name.trim()
+          : "Dark";
     }
 
     this.highlightFontButtons(this.state.curatedThemeIndex || 0);
@@ -1187,7 +1332,9 @@ const CloudyEngine = {
     this.nodes.lblGreenCycle.textContent = "OFF";
     this.nodes.lblGreenStatic.textContent = "OFF";
 
-    const greenBgEl = this.nodes.greenZone ? this.nodes.greenZone.querySelector(".zone-bg") : null;
+    const greenBgEl = this.nodes.greenZone
+      ? this.nodes.greenZone.querySelector(".zone-bg")
+      : null;
     if (greenBgEl) {
       greenBgEl.style.animation = "none";
       greenBgEl.style.backgroundImage = "none";
@@ -1201,19 +1348,23 @@ const CloudyEngine = {
 
         if (this.ambient.greenStep === 1) {
           greenBgEl.style.backgroundColor = "#00FF00";
-          greenBgEl.style.animation = "popupLampBreathe 8s infinite alternate ease-in-out";
+          greenBgEl.style.animation =
+            "popupLampBreathe 8s infinite alternate ease-in-out";
         } else if (this.ambient.greenStep === 2) {
           greenBgEl.style.backgroundColor = "#7CFF00";
-          greenBgEl.style.animation = "popupLampBreathe 8s infinite alternate ease-in-out";
+          greenBgEl.style.animation =
+            "popupLampBreathe 8s infinite alternate ease-in-out";
         } else if (this.ambient.greenStep === 3) {
           greenBgEl.style.backgroundColor = "#00FF00";
-          greenBgEl.style.animation = "popupGltBlend 12s infinite alternate ease-in-out";
+          greenBgEl.style.animation =
+            "popupGltBlend 12s infinite alternate ease-in-out";
         } else if (this.ambient.greenStep === 4) {
           greenBgEl.style.backgroundColor = "#00FF00";
           greenBgEl.style.backgroundImage =
             "conic-gradient(#7CFF00 90deg, transparent 90deg 180deg, #7CFF00 180deg 270deg, transparent 270deg)";
           greenBgEl.style.backgroundSize = "48px 48px";
-          greenBgEl.style.animation = "popupLampBreathe 8s infinite alternate ease-in-out";
+          greenBgEl.style.animation =
+            "popupLampBreathe 8s infinite alternate ease-in-out";
         }
       } else if (this.ambient.greenMode === "static") {
         this.nodes.btnGreenStatic.classList.add("active");
@@ -1228,7 +1379,9 @@ const CloudyEngine = {
           8: "DUAL MED",
           9: "DUAL MAX",
         };
-        this.nodes.lblGreenStatic.innerHTML = map[this.ambient.greenStep].replace(" ", "<br>");
+        this.nodes.lblGreenStatic.innerHTML = map[
+          this.ambient.greenStep
+        ].replace(" ", "<br>");
 
         const step = this.ambient.greenStep;
         if (step >= 7) {
@@ -1256,14 +1409,21 @@ const CloudyEngine = {
 
     // 2. BLUE LAMP
     this.nodes.blueZone.setAttribute("data-mode", this.ambient.blueMode);
-    [this.nodes.btnBlueCoffee, this.nodes.btnBlueRezzed, this.nodes.btnBlueCycle].forEach((b) =>
-      b.classList.remove("active")
-    );
-    if (this.ambient.blueMode === "coffee") this.nodes.btnBlueCoffee.classList.add("active");
-    if (this.ambient.blueMode === "rezzed") this.nodes.btnBlueRezzed.classList.add("active");
-    if (this.ambient.blueMode === "cycle") this.nodes.btnBlueCycle.classList.add("active");
+    [
+      this.nodes.btnBlueCoffee,
+      this.nodes.btnBlueRezzed,
+      this.nodes.btnBlueCycle,
+    ].forEach((b) => b.classList.remove("active"));
+    if (this.ambient.blueMode === "coffee")
+      this.nodes.btnBlueCoffee.classList.add("active");
+    if (this.ambient.blueMode === "rezzed")
+      this.nodes.btnBlueRezzed.classList.add("active");
+    if (this.ambient.blueMode === "cycle")
+      this.nodes.btnBlueCycle.classList.add("active");
 
-    const blueBgEl = this.nodes.blueZone ? this.nodes.blueZone.querySelector(".zone-bg") : null;
+    const blueBgEl = this.nodes.blueZone
+      ? this.nodes.blueZone.querySelector(".zone-bg")
+      : null;
     if (blueBgEl) {
       blueBgEl.style.animation = "none";
       blueBgEl.style.backgroundImage = "none";
@@ -1272,23 +1432,32 @@ const CloudyEngine = {
         blueBgEl.style.backgroundColor = "#00BFFF";
       } else if (this.ambient.blueMode === "rezzed") {
         blueBgEl.style.backgroundColor = "#0047FF";
-        blueBgEl.style.animation = "popupLampBreathe 8s infinite alternate ease-in-out";
+        blueBgEl.style.animation =
+          "popupLampBreathe 8s infinite alternate ease-in-out";
       } else if (this.ambient.blueMode === "cycle") {
         blueBgEl.style.backgroundColor = "#0047FF";
-        blueBgEl.style.animation = "popupBltBlend 12s infinite alternate ease-in-out";
+        blueBgEl.style.animation =
+          "popupBltBlend 12s infinite alternate ease-in-out";
       }
     }
 
     // 3. AMBER LAMP
     this.nodes.amberZone.setAttribute("data-mode", this.ambient.amberMode);
-    [this.nodes.btnAmberBreathe, this.nodes.btnAmberStatic, this.nodes.btnAmberBlend].forEach((b) =>
-      b.classList.remove("active")
-    );
-    if (this.ambient.amberMode === "breathe") this.nodes.btnAmberBreathe.classList.add("active");
-    if (this.ambient.amberMode === "static") this.nodes.btnAmberStatic.classList.add("active");
-    if (this.ambient.amberMode === "blend") this.nodes.btnAmberBlend.classList.add("active");
+    [
+      this.nodes.btnAmberBreathe,
+      this.nodes.btnAmberStatic,
+      this.nodes.btnAmberBlend,
+    ].forEach((b) => b.classList.remove("active"));
+    if (this.ambient.amberMode === "breathe")
+      this.nodes.btnAmberBreathe.classList.add("active");
+    if (this.ambient.amberMode === "static")
+      this.nodes.btnAmberStatic.classList.add("active");
+    if (this.ambient.amberMode === "blend")
+      this.nodes.btnAmberBlend.classList.add("active");
 
-    const amberBgEl = this.nodes.amberZone ? this.nodes.amberZone.querySelector(".zone-bg") : null;
+    const amberBgEl = this.nodes.amberZone
+      ? this.nodes.amberZone.querySelector(".zone-bg")
+      : null;
     if (amberBgEl) {
       amberBgEl.style.animation = "none";
       amberBgEl.style.backgroundImage = "none";
@@ -1298,10 +1467,12 @@ const CloudyEngine = {
       } else if (this.ambient.amberMode === "blend") {
         amberBgEl.style.backgroundImage =
           "radial-gradient(circle at 50% 50%, #FFA657 0%, #FF0000 82%)";
-        amberBgEl.style.animation = "popupLampBreathe 8s infinite alternate ease-in-out";
+        amberBgEl.style.animation =
+          "popupLampBreathe 8s infinite alternate ease-in-out";
       } else {
         amberBgEl.style.backgroundColor = "#FFA657";
-        amberBgEl.style.animation = "popupAmberBlend 12s infinite alternate ease-in-out";
+        amberBgEl.style.animation =
+          "popupAmberBlend 12s infinite alternate ease-in-out";
       }
     }
 
@@ -1312,7 +1483,9 @@ const CloudyEngine = {
   renderKitchenPopupBackdrop() {
     const kitchenBgEl =
       this.nodes.kitchenBg ||
-      (this.nodes.kitchenZone ? this.nodes.kitchenZone.querySelector(".zone-bg") : null);
+      (this.nodes.kitchenZone
+        ? this.nodes.kitchenZone.querySelector(".zone-bg")
+        : null);
     if (!kitchenBgEl) return;
 
     const primaryColor = this.wavelengthToHex(this.state.kitchenWl || 480);
@@ -1347,7 +1520,9 @@ const CloudyEngine = {
 
     kitchenBgEl.style.backgroundImage = gradientStr;
     kitchenBgEl.style.animation =
-      "popupLampBreathe " + (this.state.kitchenRhythm || 12) + "s infinite alternate ease-in-out";
+      "popupLampBreathe " +
+      (this.state.kitchenRhythm || 12) +
+      "s infinite alternate ease-in-out";
 
     if (!this.kitchenPulseTick) {
       this.kitchenPulseTick = setInterval(() => {
@@ -1360,7 +1535,9 @@ const CloudyEngine = {
         const rhythmSec = Math.max(4, this.state.kitchenRhythm || 12);
         const nowSec = (Date.now() / 1000) % (rhythmSec * 2);
         const norm =
-          nowSec <= rhythmSec ? nowSec / rhythmSec : 1 - (nowSec - rhythmSec) / rhythmSec;
+          nowSec <= rhythmSec
+            ? nowSec / rhythmSec
+            : 1 - (nowSec - rhythmSec) / rhythmSec;
         const pct = Math.round(22 + norm * 78);
         if (this.nodes.kReadoutIntensity) {
           this.nodes.kReadoutIntensity.textContent = pct + "%";
@@ -1373,7 +1550,12 @@ const CloudyEngine = {
     }
   },
 
-  populateFontAndSizeSelects(fontSelectEl, sizeSelectEl, selectedFont, selectedSize) {
+  populateFontAndSizeSelects(
+    fontSelectEl,
+    sizeSelectEl,
+    selectedFont,
+    selectedSize,
+  ) {
     if (fontSelectEl) {
       fontSelectEl.innerHTML = "";
       this.customFonts.forEach((fontLabel, index) => {
@@ -1409,13 +1591,22 @@ const CloudyEngine = {
     }
     if (this.nodes.cName) {
       this.nodes.cName.value = data.name || "";
-      this.nodes.cName.classList.toggle("has-label", !!(data.name && data.name.trim()));
+      this.nodes.cName.classList.toggle(
+        "has-label",
+        !!(data.name && data.name.trim()),
+      );
     }
 
-    this.populateFontAndSizeSelects(this.nodes.cFont, this.nodes.cSize, data.font || 0, data.size || 0);
+    this.populateFontAndSizeSelects(
+      this.nodes.cFont,
+      this.nodes.cSize,
+      data.font || 0,
+      data.size || 0,
+    );
 
     if (this.nodes.cTheme) {
-      this.nodes.cTheme.textContent = this.customThemes[data.theme || 0] || this.customThemes[0];
+      this.nodes.cTheme.textContent =
+        this.customThemes[data.theme || 0] || this.customThemes[0];
       this.nodes.cTheme.classList.toggle("active", (data.theme || 0) > 0);
     }
     if (this.nodes.cKinetic) {
@@ -1426,16 +1617,21 @@ const CloudyEngine = {
     }
     if (this.nodes.cTint) {
       const tMode = data.tint || "off";
-      this.nodes.cTint.textContent = "Tint: " + tMode.charAt(0).toUpperCase() + tMode.slice(1);
+      this.nodes.cTint.textContent =
+        "Tint: " + tMode.charAt(0).toUpperCase() + tMode.slice(1);
       this.nodes.cTint.classList.toggle("active", tMode !== "off");
     }
     if (this.nodes.cTintSlider && this.nodes.cTintVal) {
       const tInt = data.tintIntensity !== undefined ? data.tintIntensity : 0;
       this.nodes.cTintSlider.value = tInt;
       this.nodes.cTintVal.textContent = tInt + "%";
-      const gaugeContainer = this.nodes.cTintSlider.closest(".custom-tint-gauge");
+      const gaugeContainer =
+        this.nodes.cTintSlider.closest(".custom-tint-gauge");
       if (gaugeContainer) {
-        gaugeContainer.classList.toggle("active", (data.tint || "off") !== "off");
+        gaugeContainer.classList.toggle(
+          "active",
+          (data.tint || "off") !== "off",
+        );
       }
     }
   },
@@ -1443,7 +1639,9 @@ const CloudyEngine = {
   renderAutoMatchVaultUI() {
     const amNum = this.state.activeVaultAutoMatch || 1;
     const side = this.state.activeVaultAmSide || "light";
-    const amPair = this.state["autoMatch" + amNum] || DEFAULT_AUTOMATCH_SETS["autoMatch" + amNum];
+    const amPair =
+      this.state["autoMatch" + amNum] ||
+      DEFAULT_AUTOMATCH_SETS["autoMatch" + amNum];
     const sideData = amPair[side] || amPair.light;
 
     if (this.nodes.amVaultLabel) {
@@ -1451,18 +1649,28 @@ const CloudyEngine = {
     }
     if (this.nodes.amSideToggleBtn) {
       this.nodes.amSideToggleBtn.setAttribute("data-side", side);
-      this.nodes.amSideToggleBtn.textContent = side === "light" ? "☼ LIGHT" : "☾ DARK";
+      this.nodes.amSideToggleBtn.textContent =
+        side === "light" ? "☼ LIGHT" : "☾ DARK";
     }
     if (this.nodes.amName) {
       this.nodes.amName.value = sideData.name || "";
-      this.nodes.amName.classList.toggle("has-label", !!(sideData.name && sideData.name.trim()));
+      this.nodes.amName.classList.toggle(
+        "has-label",
+        !!(sideData.name && sideData.name.trim()),
+      );
     }
 
-    this.populateFontAndSizeSelects(this.nodes.amFont, this.nodes.amSize, sideData.font || 0, sideData.size || 0);
+    this.populateFontAndSizeSelects(
+      this.nodes.amFont,
+      this.nodes.amSize,
+      sideData.font || 0,
+      sideData.size || 0,
+    );
 
     if (this.nodes.amTheme) {
       const sharedTheme = amPair.theme || 0;
-      this.nodes.amTheme.textContent = this.customThemes[sharedTheme] || this.customThemes[0];
+      this.nodes.amTheme.textContent =
+        this.customThemes[sharedTheme] || this.customThemes[0];
       this.nodes.amTheme.classList.toggle("active", sharedTheme > 0);
     }
     if (this.nodes.amKinetic) {
@@ -1473,15 +1681,20 @@ const CloudyEngine = {
     }
     if (this.nodes.amTint) {
       const tMode = sideData.tint || "off";
-      this.nodes.amTint.textContent = "Tint: " + tMode.charAt(0).toUpperCase() + tMode.slice(1);
+      this.nodes.amTint.textContent =
+        "Tint: " + tMode.charAt(0).toUpperCase() + tMode.slice(1);
       this.nodes.amTint.classList.toggle("active", tMode !== "off");
     }
     if (this.nodes.amTintSlider && this.nodes.amTintVal) {
-      const tInt = sideData.tintIntensity !== undefined ? sideData.tintIntensity : 0;
+      const tInt =
+        sideData.tintIntensity !== undefined ? sideData.tintIntensity : 0;
       this.nodes.amTintSlider.value = tInt;
       this.nodes.amTintVal.textContent = tInt + "%";
       if (this.nodes.amTintGauge) {
-        this.nodes.amTintGauge.classList.toggle("active", (sideData.tint || "off") !== "off");
+        this.nodes.amTintGauge.classList.toggle(
+          "active",
+          (sideData.tint || "off") !== "off",
+        );
       }
     }
   },
@@ -1515,7 +1728,10 @@ const CloudyEngine = {
     }
 
     if (loadoutData.tint && loadoutData.tint !== "off") {
-      const tInt = loadoutData.tintIntensity !== undefined ? loadoutData.tintIntensity : 20;
+      const tInt =
+        loadoutData.tintIntensity !== undefined
+          ? loadoutData.tintIntensity
+          : 20;
       if (this.nodes.shieldSlider) {
         this.nodes.shieldSlider.value = tInt;
         this.nodes.intensityDisplay.textContent = tInt + "%";
@@ -1535,8 +1751,14 @@ const CloudyEngine = {
     const applySideReadout = (isDark) => {
       this.activeTabIsDark = !!isDark;
       if (this.nodes.amDeckLightCard && this.nodes.amDeckDarkCard) {
-        this.nodes.amDeckLightCard.classList.toggle("active-side", !this.activeTabIsDark);
-        this.nodes.amDeckDarkCard.classList.toggle("active-side", this.activeTabIsDark);
+        this.nodes.amDeckLightCard.classList.toggle(
+          "active-side",
+          !this.activeTabIsDark,
+        );
+        this.nodes.amDeckDarkCard.classList.toggle(
+          "active-side",
+          this.activeTabIsDark,
+        );
       }
       const activeSide = this.activeTabIsDark ? amPair.dark : amPair.light;
       this.syncMainDeckIndicatorsFromLoadout(activeSide, amPair.theme || 0);
@@ -1545,13 +1767,17 @@ const CloudyEngine = {
     if (typeof chrome !== "undefined" && chrome.tabs) {
       chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
         if (tabs && tabs[0] && tabs[0].id) {
-          chrome.tabs.sendMessage(tabs[0].id, { action: "queryTabTheme" }, (resp) => {
-            if (chrome.runtime.lastError || !resp) {
-              applySideReadout(false);
-              return;
-            }
-            applySideReadout(!!resp.isDarkPage);
-          });
+          chrome.tabs.sendMessage(
+            tabs[0].id,
+            { action: "queryTabTheme" },
+            (resp) => {
+              if (chrome.runtime.lastError || !resp) {
+                applySideReadout(false);
+                return;
+              }
+              applySideReadout(!!resp.isDarkPage);
+            },
+          );
         } else {
           applySideReadout(false);
         }
@@ -1587,7 +1813,10 @@ const CloudyEngine = {
       const setNum = selectedIdx - 20;
       const staticData = this.state["static" + setNum];
       if (staticData) {
-        this.syncMainDeckIndicatorsFromLoadout(staticData, staticData.theme || 0);
+        this.syncMainDeckIndicatorsFromLoadout(
+          staticData,
+          staticData.theme || 0,
+        );
       }
     } else if (selectedIdx === 23 || selectedIdx === 24) {
       const amNum = selectedIdx - 22;
@@ -1643,7 +1872,8 @@ const CloudyEngine = {
     if (this.nodes.journalExpandBtn) {
       this.nodes.journalExpandBtn.addEventListener("click", (e) => {
         e.stopPropagation();
-        const isExpanded = document.documentElement.classList.toggle("expanded-journal");
+        const isExpanded =
+          document.documentElement.classList.toggle("expanded-journal");
         document.body.classList.toggle("expanded-journal", isExpanded);
         this.nodes.journalExpandBtn.classList.toggle("active", isExpanded);
         this.nodes.html.style.width = isExpanded ? "760px" : "560px";
@@ -1660,7 +1890,9 @@ const CloudyEngine = {
           : null;
         if (activeBtn) {
           activeBtn.textContent =
-            activeTab.title && activeTab.title.trim() ? activeTab.title.trim() : "Untitled";
+            activeTab.title && activeTab.title.trim()
+              ? activeTab.title.trim()
+              : "Untitled";
         }
         if (this.state.notesInHud) {
           this.restoreDefaultHUD();
@@ -1687,7 +1919,9 @@ const CloudyEngine = {
           this.state.journalTabs[0].content = "";
         } else {
           const currentId = this.state.activeJournalTabId;
-          this.state.journalTabs = this.state.journalTabs.filter((t) => t.id !== currentId);
+          this.state.journalTabs = this.state.journalTabs.filter(
+            (t) => t.id !== currentId,
+          );
           this.state.activeJournalTabId = this.state.journalTabs[0].id;
         }
         this.renderJournalUI();
@@ -1743,7 +1977,10 @@ const CloudyEngine = {
 
     document.querySelectorAll("[data-tooltip]").forEach((el) => {
       el.addEventListener("mouseenter", (e) => {
-        if (e.currentTarget.id === "notesHudToggleBtn" && this.state.notesInHud) {
+        if (
+          e.currentTarget.id === "notesHudToggleBtn" &&
+          this.state.notesInHud
+        ) {
           return;
         }
         const rawTip = e.currentTarget.getAttribute("data-tooltip") || "";
@@ -1758,7 +1995,7 @@ const CloudyEngine = {
               body +
               "</span>",
             true,
-            body.length > 95
+            body.length > 95,
           );
         } else {
           this.setHUDText(
@@ -1766,7 +2003,7 @@ const CloudyEngine = {
               rawTip +
               "</span>",
             true,
-            rawTip.length > 95
+            rawTip.length > 95,
           );
         }
       });
@@ -1776,9 +2013,13 @@ const CloudyEngine = {
     });
 
     const cycleTheme = (direction) => {
-      let currentIndex = this.uiThemesList.findIndex((t) => t.id === this.state.uiTheme);
+      let currentIndex = this.uiThemesList.findIndex(
+        (t) => t.id === this.state.uiTheme,
+      );
       if (currentIndex === -1) currentIndex = 0;
-      let nextIndex = (currentIndex + direction + this.uiThemesList.length) % this.uiThemesList.length;
+      let nextIndex =
+        (currentIndex + direction + this.uiThemesList.length) %
+        this.uiThemesList.length;
 
       const nextThemeId = this.uiThemesList[nextIndex].id;
       this.state.previousUiTheme = nextThemeId;
@@ -1801,7 +2042,10 @@ const CloudyEngine = {
       this.state.activeDeckAutoMatch = current;
       this.updateDeckCustomButtons();
 
-      if (this.state.curatedThemeIndex === 23 || this.state.curatedThemeIndex === 24) {
+      if (
+        this.state.curatedThemeIndex === 23 ||
+        this.state.curatedThemeIndex === 24
+      ) {
         this.activateCustomOrAutoMatch(22 + current);
       } else {
         this.lockDownSilo();
@@ -1840,17 +2084,24 @@ const CloudyEngine = {
     if (this.nodes.customSetBtn) {
       this.nodes.customSetBtn.addEventListener("click", (e) => {
         e.stopPropagation();
-        this.state.static1 = JSON.parse(JSON.stringify(DEFAULT_STATIC_SETS.static1));
-        this.state.static2 = JSON.parse(JSON.stringify(DEFAULT_STATIC_SETS.static2));
+        this.state.static1 = JSON.parse(
+          JSON.stringify(DEFAULT_STATIC_SETS.static1),
+        );
+        this.state.static2 = JSON.parse(
+          JSON.stringify(DEFAULT_STATIC_SETS.static2),
+        );
         this.renderStaticSetVaultUI();
         this.updateDeckCustomButtons();
-        if (this.state.curatedThemeIndex === 21 || this.state.curatedThemeIndex === 22) {
+        if (
+          this.state.curatedThemeIndex === 21 ||
+          this.state.curatedThemeIndex === 22
+        ) {
           this.activateCustomOrAutoMatch(this.state.curatedThemeIndex);
         } else {
           this.lockDownSilo();
         }
         this.flashHUDAlert(
-          '<span class="hud-header">INFO: <span class="hud-font-name">Static Sets Reset</span></span><span class="hud-lore">Static Sets 1 & 2 restored to factory Streamline and E-Reader (Blue UI) defaults.</span>'
+          '<span class="hud-header">INFO: <span class="hud-font-name">Static Sets Reset</span></span><span class="hud-lore">Static Sets 1 & 2 restored to factory Streamline and E-Reader (Blue UI) defaults.</span>',
         );
       });
     }
@@ -1859,7 +2110,10 @@ const CloudyEngine = {
       this.nodes.cName.addEventListener("input", (e) => {
         const setKey = "static" + (this.state.activeStaticSet || 1);
         this.state[setKey].name = e.target.value.substring(0, 20);
-        this.nodes.cName.classList.toggle("has-label", !!(e.target.value && e.target.value.trim()));
+        this.nodes.cName.classList.toggle(
+          "has-label",
+          !!(e.target.value && e.target.value.trim()),
+        );
         this.updateDeckCustomButtons();
         this.lockDownSilo();
       });
@@ -1881,7 +2135,10 @@ const CloudyEngine = {
       this.state[setKey].size = parseInt(e.target.value, 10);
       this.nodes.cSize.classList.toggle("active", this.state[setKey].size > 0);
       if (this.state.curatedThemeIndex === 20 + setNum) {
-        this.syncMainDeckIndicatorsFromLoadout(this.state[setKey], this.state[setKey].theme || 0);
+        this.syncMainDeckIndicatorsFromLoadout(
+          this.state[setKey],
+          this.state[setKey].theme || 0,
+        );
       }
       this.lockDownSilo();
     });
@@ -1889,7 +2146,8 @@ const CloudyEngine = {
     this.nodes.cTheme.addEventListener("click", () => {
       const setNum = this.state.activeStaticSet || 1;
       const setKey = "static" + setNum;
-      this.state[setKey].theme = ((this.state[setKey].theme || 0) + 1) % this.customThemes.length;
+      this.state[setKey].theme =
+        ((this.state[setKey].theme || 0) + 1) % this.customThemes.length;
       this.renderStaticSetVaultUI();
 
       if (this.state.curatedThemeIndex === 20 + setNum) {
@@ -1908,7 +2166,10 @@ const CloudyEngine = {
       this.state[setKey].kinetic = !this.state[setKey].kinetic;
       this.renderStaticSetVaultUI();
       if (this.state.curatedThemeIndex === 20 + setNum) {
-        this.syncMainDeckIndicatorsFromLoadout(this.state[setKey], this.state[setKey].theme || 0);
+        this.syncMainDeckIndicatorsFromLoadout(
+          this.state[setKey],
+          this.state[setKey].theme || 0,
+        );
       }
       this.lockDownSilo();
     });
@@ -1919,7 +2180,10 @@ const CloudyEngine = {
       this.state[setKey].contrast = !this.state[setKey].contrast;
       this.renderStaticSetVaultUI();
       if (this.state.curatedThemeIndex === 20 + setNum) {
-        this.syncMainDeckIndicatorsFromLoadout(this.state[setKey], this.state[setKey].theme || 0);
+        this.syncMainDeckIndicatorsFromLoadout(
+          this.state[setKey],
+          this.state[setKey].theme || 0,
+        );
       }
       this.lockDownSilo();
     });
@@ -1928,14 +2192,18 @@ const CloudyEngine = {
       const setNum = this.state.activeStaticSet || 1;
       const setKey = "static" + setNum;
       let currentTint = this.state[setKey].tint || "off";
-      let nextTint = TINT_MODES[(TINT_MODES.indexOf(currentTint) + 1) % TINT_MODES.length];
+      let nextTint =
+        TINT_MODES[(TINT_MODES.indexOf(currentTint) + 1) % TINT_MODES.length];
       this.state[setKey].tint = nextTint;
       if (nextTint !== "off" && !this.state[setKey].tintIntensity) {
         this.state[setKey].tintIntensity = 20;
       }
       this.renderStaticSetVaultUI();
       if (this.state.curatedThemeIndex === 20 + setNum) {
-        this.syncMainDeckIndicatorsFromLoadout(this.state[setKey], this.state[setKey].theme || 0);
+        this.syncMainDeckIndicatorsFromLoadout(
+          this.state[setKey],
+          this.state[setKey].theme || 0,
+        );
       }
       this.lockDownSilo();
     });
@@ -1947,13 +2215,17 @@ const CloudyEngine = {
       const setKey = "static" + setNum;
       this.state[setKey].tintIntensity = val;
       if (this.state.curatedThemeIndex === 20 + setNum) {
-        this.syncMainDeckIndicatorsFromLoadout(this.state[setKey], this.state[setKey].theme || 0);
+        this.syncMainDeckIndicatorsFromLoadout(
+          this.state[setKey],
+          this.state[setKey].theme || 0,
+        );
       }
       this.lockDownSilo();
     });
 
     const cycleAutoMatchVaultSet = () => {
-      this.state.activeVaultAutoMatch = this.state.activeVaultAutoMatch === 1 ? 2 : 1;
+      this.state.activeVaultAutoMatch =
+        this.state.activeVaultAutoMatch === 1 ? 2 : 1;
       this.renderAutoMatchVaultUI();
       this.lockDownSilo();
     };
@@ -1974,7 +2246,8 @@ const CloudyEngine = {
     if (this.nodes.amSideToggleBtn) {
       this.nodes.amSideToggleBtn.addEventListener("click", (e) => {
         e.stopPropagation();
-        this.state.activeVaultAmSide = this.state.activeVaultAmSide === "light" ? "dark" : "light";
+        this.state.activeVaultAmSide =
+          this.state.activeVaultAmSide === "light" ? "dark" : "light";
         this.renderAutoMatchVaultUI();
       });
     }
@@ -1982,17 +2255,24 @@ const CloudyEngine = {
     if (this.nodes.amResetBtn) {
       this.nodes.amResetBtn.addEventListener("click", (e) => {
         e.stopPropagation();
-        this.state.autoMatch1 = JSON.parse(JSON.stringify(DEFAULT_AUTOMATCH_SETS.autoMatch1));
-        this.state.autoMatch2 = JSON.parse(JSON.stringify(DEFAULT_AUTOMATCH_SETS.autoMatch2));
+        this.state.autoMatch1 = JSON.parse(
+          JSON.stringify(DEFAULT_AUTOMATCH_SETS.autoMatch1),
+        );
+        this.state.autoMatch2 = JSON.parse(
+          JSON.stringify(DEFAULT_AUTOMATCH_SETS.autoMatch2),
+        );
         this.renderAutoMatchVaultUI();
         this.updateDeckCustomButtons();
-        if (this.state.curatedThemeIndex === 23 || this.state.curatedThemeIndex === 24) {
+        if (
+          this.state.curatedThemeIndex === 23 ||
+          this.state.curatedThemeIndex === 24
+        ) {
           this.activateCustomOrAutoMatch(this.state.curatedThemeIndex);
         } else {
           this.lockDownSilo();
         }
         this.flashHUDAlert(
-          '<span class="hud-header">INFO: <span class="hud-font-name">Auto-Match Sets Reset</span></span><span class="hud-lore">Auto-Match 1 & 2 restored to factory Light & Dark (Orange UI) loadouts.</span>'
+          '<span class="hud-header">INFO: <span class="hud-font-name">Auto-Match Sets Reset</span></span><span class="hud-lore">Auto-Match 1 & 2 restored to factory Light & Dark (Orange UI) loadouts.</span>',
         );
       });
     }
@@ -2002,7 +2282,10 @@ const CloudyEngine = {
         const amKey = "autoMatch" + (this.state.activeVaultAutoMatch || 1);
         const side = this.state.activeVaultAmSide || "light";
         this.state[amKey][side].name = e.target.value.substring(0, 20);
-        this.nodes.amName.classList.toggle("has-label", !!(e.target.value && e.target.value.trim()));
+        this.nodes.amName.classList.toggle(
+          "has-label",
+          !!(e.target.value && e.target.value.trim()),
+        );
         this.updateDeckCustomButtons();
         this.lockDownSilo();
       });
@@ -2038,7 +2321,8 @@ const CloudyEngine = {
       this.nodes.amTheme.addEventListener("click", () => {
         const amNum = this.state.activeVaultAutoMatch || 1;
         const amKey = "autoMatch" + amNum;
-        this.state[amKey].theme = ((this.state[amKey].theme || 0) + 1) % this.customThemes.length;
+        this.state[amKey].theme =
+          ((this.state[amKey].theme || 0) + 1) % this.customThemes.length;
         this.renderAutoMatchVaultUI();
 
         if (this.state.curatedThemeIndex === 22 + amNum) {
@@ -2086,7 +2370,8 @@ const CloudyEngine = {
         const amKey = "autoMatch" + amNum;
         const side = this.state.activeVaultAmSide || "light";
         let currentTint = this.state[amKey][side].tint || "off";
-        let nextTint = TINT_MODES[(TINT_MODES.indexOf(currentTint) + 1) % TINT_MODES.length];
+        let nextTint =
+          TINT_MODES[(TINT_MODES.indexOf(currentTint) + 1) % TINT_MODES.length];
         this.state[amKey][side].tint = nextTint;
         if (nextTint !== "off" && !this.state[amKey][side].tintIntensity) {
           this.state[amKey][side].tintIntensity = 20;
@@ -2120,7 +2405,10 @@ const CloudyEngine = {
         const presetTarget = this.getActivePresetTarget();
         if (presetTarget) {
           presetTarget.kinetic = !presetTarget.kinetic;
-          this.updateTypoControlRows(presetTarget.kinetic, presetTarget.contrast);
+          this.updateTypoControlRows(
+            presetTarget.kinetic,
+            presetTarget.contrast,
+          );
           this.renderStaticSetVaultUI();
           this.renderAutoMatchVaultUI();
         } else {
@@ -2137,7 +2425,10 @@ const CloudyEngine = {
         const presetTarget = this.getActivePresetTarget();
         if (presetTarget) {
           presetTarget.contrast = !presetTarget.contrast;
-          this.updateTypoControlRows(presetTarget.kinetic, presetTarget.contrast);
+          this.updateTypoControlRows(
+            presetTarget.kinetic,
+            presetTarget.contrast,
+          );
           this.renderStaticSetVaultUI();
           this.renderAutoMatchVaultUI();
         } else {
@@ -2164,7 +2455,10 @@ const CloudyEngine = {
 
       if (this.nodes.fontModeCycleBtn) {
         this.nodes.fontModeCycleBtn.textContent = labels[nextIndex];
-        this.nodes.fontModeCycleBtn.classList.toggle("active-mode", nextIndex !== 0);
+        this.nodes.fontModeCycleBtn.classList.toggle(
+          "active-mode",
+          nextIndex !== 0,
+        );
       }
       this.lockDownSilo();
     };
@@ -2178,7 +2472,7 @@ const CloudyEngine = {
       if (typeof chrome !== "undefined" && chrome.storage) {
         chrome.storage.local.remove(["CloudyReader_ActiveManifest"], () => {
           this.flashHUDAlert(
-            '<span class="hud-header">INFO: <span class="hud-font-name">Master System Reset</span></span><span class="hud-lore">All sensory modifications cleared. Reloading native view...</span>'
+            '<span class="hud-header">INFO: <span class="hud-font-name">Master System Reset</span></span><span class="hud-lore">All sensory modifications cleared. Reloading native view...</span>',
           );
           setTimeout(() => {
             chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
@@ -2203,7 +2497,8 @@ const CloudyEngine = {
       document.body.classList.remove("expanded-lamp");
       this.nodes.ambientOverlay.classList.remove("active");
       if (document.querySelector(".glt-close-text")) {
-        document.querySelector(".glt-close-text").textContent = "Click screen to return to Hub";
+        document.querySelector(".glt-close-text").textContent =
+          "Click screen to return to Hub";
       }
     });
 
@@ -2213,7 +2508,8 @@ const CloudyEngine = {
         if (e.target.closest("#greenZone")) this.ambient.view = "green";
         else if (e.target.closest("#blueZone")) this.ambient.view = "blue";
         else if (e.target.closest("#amberZone")) this.ambient.view = "amber";
-        else if (e.target.closest("#kitchenZone")) this.ambient.view = "kitchen";
+        else if (e.target.closest("#kitchenZone"))
+          this.ambient.view = "kitchen";
         this.updateAmbientUI();
       });
     });
@@ -2263,7 +2559,8 @@ const CloudyEngine = {
           this.nodes.html.style.width = "560px";
           document.body.style.width = "560px";
           if (document.querySelector(".glt-close-text")) {
-            document.querySelector(".glt-close-text").textContent = "Click screen to return to Hub";
+            document.querySelector(".glt-close-text").textContent =
+              "Click screen to return to Hub";
           }
         } else {
           this.ambient.view = "hub";
@@ -2294,7 +2591,8 @@ const CloudyEngine = {
       document.body.style.width = "760px";
       this.updateAmbientUI();
       if (document.querySelector(".glt-close-text")) {
-        document.querySelector(".glt-close-text").textContent = "Click screen to return to normal view";
+        document.querySelector(".glt-close-text").textContent =
+          "Click screen to return to normal view";
       }
     });
 
@@ -2318,7 +2616,7 @@ const CloudyEngine = {
             url.includes("chromewebstore.google.com")
           ) {
             alert(
-              "Cloudy Reader: Browser security policies do not allow extensions to run on internal browser pages or the Web Store. Please use Full Screen on any standard website!"
+              "Cloudy Reader: Browser security policies do not allow extensions to run on internal browser pages or the Web Store. Please use Full Screen on any standard website!",
             );
             return;
           }
@@ -2339,18 +2637,21 @@ const CloudyEngine = {
             },
             () => {
               if (chrome.runtime.lastError) {
-                alert("Cloudy Reader: Please refresh this tab (F5) once so Cloudy Reader can connect to it!");
+                alert(
+                  "Cloudy Reader: Please refresh this tab (F5) once so Cloudy Reader can connect to it!",
+                );
               } else {
                 window.close();
               }
-            }
+            },
           );
         }
       });
     });
 
     this.nodes.btnGreenCycle.addEventListener("click", () => {
-      if (this.ambient.greenMode === "cycle") this.ambient.greenStep = (this.ambient.greenStep % 4) + 1;
+      if (this.ambient.greenMode === "cycle")
+        this.ambient.greenStep = (this.ambient.greenStep % 4) + 1;
       else {
         this.ambient.greenMode = "cycle";
         this.ambient.greenStep = 1;
@@ -2358,7 +2659,8 @@ const CloudyEngine = {
       this.updateAmbientUI();
     });
     this.nodes.btnGreenStatic.addEventListener("click", () => {
-      if (this.ambient.greenMode === "static") this.ambient.greenStep = (this.ambient.greenStep % 9) + 1;
+      if (this.ambient.greenMode === "static")
+        this.ambient.greenStep = (this.ambient.greenStep % 9) + 1;
       else {
         this.ambient.greenMode = "static";
         this.ambient.greenStep = 1;
@@ -2419,12 +2721,15 @@ const CloudyEngine = {
           btn.classList.remove("empty");
           btn.classList.add("active");
           btn.textContent = this.state.kitchenWl + "nm";
-          if (!this.state.kitchenActiveSlots.includes(slotIdx)) this.state.kitchenActiveSlots.push(slotIdx);
+          if (!this.state.kitchenActiveSlots.includes(slotIdx))
+            this.state.kitchenActiveSlots.push(slotIdx);
         } else {
           btn.classList.remove("active");
           btn.classList.add("empty");
           btn.textContent = "+";
-          this.state.kitchenActiveSlots = this.state.kitchenActiveSlots.filter((s) => s !== slotIdx);
+          this.state.kitchenActiveSlots = this.state.kitchenActiveSlots.filter(
+            (s) => s !== slotIdx,
+          );
         }
         this.renderKitchenPopupBackdrop();
         this.lockDownSilo();
@@ -2454,7 +2759,10 @@ const CloudyEngine = {
     this.nodes.fontBtns.forEach((btn) => {
       btn.addEventListener("click", (e) => {
         const prevIdx = this.state.curatedThemeIndex || 0;
-        const selectedIdx = parseInt(e.currentTarget.getAttribute("data-font-idx"), 10);
+        const selectedIdx = parseInt(
+          e.currentTarget.getAttribute("data-font-idx"),
+          10,
+        );
 
         if (selectedIdx >= 21 && selectedIdx <= 24) {
           this.activateCustomOrAutoMatch(selectedIdx);
@@ -2475,7 +2783,8 @@ const CloudyEngine = {
             this.updateTypoControlRows();
             if (this.nodes.shieldSlider) {
               this.nodes.shieldSlider.value = this.state.shieldIntensity || 0;
-              this.nodes.intensityDisplay.textContent = (this.state.shieldIntensity || 0) + "%";
+              this.nodes.intensityDisplay.textContent =
+                (this.state.shieldIntensity || 0) + "%";
             }
             this.updateTintCycleUI(this.state.selectedTint || "off");
           }
@@ -2484,7 +2793,10 @@ const CloudyEngine = {
       });
 
       btn.addEventListener("mouseenter", (e) => {
-        const hoverIdx = parseInt(e.currentTarget.getAttribute("data-font-idx"), 10);
+        const hoverIdx = parseInt(
+          e.currentTarget.getAttribute("data-font-idx"),
+          10,
+        );
         this.showFontLoreInHUD(hoverIdx);
       });
 
@@ -2507,12 +2819,18 @@ const CloudyEngine = {
         this.renderAutoMatchVaultUI();
       } else {
         this.state.shieldIntensity = val;
-        if (val > 0 && (!this.state.selectedTint || this.state.selectedTint === "off")) {
+        if (
+          val > 0 &&
+          (!this.state.selectedTint || this.state.selectedTint === "off")
+        ) {
           this.state.selectedTint = "amber";
           this.updateTintCycleUI("amber");
         }
       }
-      this.lockDownSilo();
+      clearTimeout(this._tintSaveTimer);
+      this._tintSaveTimer = setTimeout(() => {
+        this.lockDownSilo();
+      }, 90);
     });
 
     const cycleScreenTintMode = (direction) => {
@@ -2522,7 +2840,8 @@ const CloudyEngine = {
         : this.state.selectedTint || "off";
       let currentIdx = TINT_MODES.indexOf(currentTint);
       if (currentIdx === -1) currentIdx = 0;
-      const nextIdx = (currentIdx + direction + TINT_MODES.length) % TINT_MODES.length;
+      const nextIdx =
+        (currentIdx + direction + TINT_MODES.length) % TINT_MODES.length;
       const nextTint = TINT_MODES[nextIdx];
 
       this.updateTintCycleUI(nextTint);
@@ -2530,9 +2849,11 @@ const CloudyEngine = {
       if (presetTarget) {
         presetTarget.tint = nextTint;
         if (nextTint !== "off" && !presetTarget.tintIntensity) {
-          presetTarget.tintIntensity = parseInt(this.nodes.shieldSlider.value, 10) || 20;
+          presetTarget.tintIntensity =
+            parseInt(this.nodes.shieldSlider.value, 10) || 20;
         }
-        const displayInt = nextTint === "off" ? 0 : presetTarget.tintIntensity || 0;
+        const displayInt =
+          nextTint === "off" ? 0 : presetTarget.tintIntensity || 0;
         if (this.nodes.shieldSlider) {
           this.nodes.shieldSlider.value = displayInt;
           this.nodes.intensityDisplay.textContent = displayInt + "%";
@@ -2544,7 +2865,8 @@ const CloudyEngine = {
         if (nextTint !== "off" && !this.state.shieldIntensity) {
           this.state.shieldIntensity = 20;
         }
-        const displayInt = nextTint === "off" ? 0 : this.state.shieldIntensity || 0;
+        const displayInt =
+          nextTint === "off" ? 0 : this.state.shieldIntensity || 0;
         if (this.nodes.shieldSlider) {
           this.nodes.shieldSlider.value = displayInt;
           this.nodes.intensityDisplay.textContent = displayInt + "%";
@@ -2577,30 +2899,40 @@ const CloudyEngine = {
         const tileId = row.getAttribute("data-tile-id");
         if (!tileId) return;
         if (tileId === "solfeggio-freq") {
-          let currentState = parseInt(row.getAttribute("data-audio-state"), 10) || 0;
+          let currentState =
+            parseInt(row.getAttribute("data-audio-state"), 10) || 0;
           let nextState = (currentState + 1) % 6;
           row.setAttribute("data-audio-state", nextState);
           this.updateHzReadout(nextState);
-          this.state.enabledTiles = this.state.enabledTiles.filter((id) => !id.startsWith("solfeggio-freq"));
-          if (nextState > 0) this.state.enabledTiles.push("solfeggio-freq-" + nextState);
+          this.state.enabledTiles = this.state.enabledTiles.filter(
+            (id) => !id.startsWith("solfeggio-freq"),
+          );
+          if (nextState > 0)
+            this.state.enabledTiles.push("solfeggio-freq-" + nextState);
         } else {
           const currentState = row.getAttribute("data-state");
           if (currentState === "disabled") {
             row.setAttribute("data-state", "enabled");
-            if (!this.state.enabledTiles.includes(tileId)) this.state.enabledTiles.push(tileId);
+            if (!this.state.enabledTiles.includes(tileId))
+              this.state.enabledTiles.push(tileId);
           } else {
             row.setAttribute("data-state", "disabled");
-            this.state.enabledTiles = this.state.enabledTiles.filter((id) => id !== tileId);
+            this.state.enabledTiles = this.state.enabledTiles.filter(
+              (id) => id !== tileId,
+            );
           }
         }
         this.lockDownSilo();
         if (
           tileId === "dark-bg" &&
-          (this.state.curatedThemeIndex === 23 || this.state.curatedThemeIndex === 24)
+          (this.state.curatedThemeIndex === 23 ||
+            this.state.curatedThemeIndex === 24)
         ) {
           const amNum = this.state.curatedThemeIndex - 22;
           setTimeout(() => {
-            this.syncAutoMatchReadoutWithActiveTab(this.state["autoMatch" + amNum]);
+            this.syncAutoMatchReadoutWithActiveTab(
+              this.state["autoMatch" + amNum],
+            );
           }, 80);
         }
       });
@@ -2608,7 +2940,8 @@ const CloudyEngine = {
 
     if (this.nodes.fontDropdowns && this.nodes.fontDropdowns.length > 0) {
       this.nodes.fontDropdowns.forEach((drop, idx) => {
-        const currentValue = (this.state.sizeMatrix && this.state.sizeMatrix[idx]) || drop.value;
+        const currentValue =
+          (this.state.sizeMatrix && this.state.sizeMatrix[idx]) || drop.value;
         drop.innerHTML = "";
         for (let i = 8; i <= 30; i++) {
           const opt = document.createElement("option");
@@ -2623,7 +2956,8 @@ const CloudyEngine = {
           this.state.sizeMatrix[idx] = parseInt(e.target.value, 10);
           const labels = this.getSizeLabels();
           if (this.state.fontSizeIndex > 0 && this.nodes.fontModeCycleBtn) {
-            this.nodes.fontModeCycleBtn.textContent = labels[this.state.fontSizeIndex];
+            this.nodes.fontModeCycleBtn.textContent =
+              labels[this.state.fontSizeIndex];
           }
           this.lockDownSilo();
         });
@@ -2637,11 +2971,12 @@ const CloudyEngine = {
         this.nodes.fontDropdowns[2].value = "22";
         const labels = this.getSizeLabels();
         if (this.state.fontSizeIndex > 0 && this.nodes.fontModeCycleBtn) {
-          this.nodes.fontModeCycleBtn.textContent = labels[this.state.fontSizeIndex];
+          this.nodes.fontModeCycleBtn.textContent =
+            labels[this.state.fontSizeIndex];
         }
         this.lockDownSilo();
         this.flashHUDAlert(
-          '<span class="hud-header">INFO: <span class="hud-font-name">Size Matrix Reset</span></span><span class="hud-lore">Base sizes restored to 14, 17, and 22.</span>'
+          '<span class="hud-header">INFO: <span class="hud-font-name">Size Matrix Reset</span></span><span class="hud-lore">Base sizes restored to 14, 17, and 22.</span>',
         );
       });
     }
@@ -2650,31 +2985,41 @@ const CloudyEngine = {
   lockDownSilo() {
     if (typeof chrome !== "undefined" && chrome.storage) {
       if (chrome.tabs) {
-        chrome.tabs.query({ active: true, currentWindow: true }, (activeTabs) => {
-          if (activeTabs && activeTabs[0] && activeTabs[0].id) {
-            chrome.tabs.sendMessage(
-              activeTabs[0].id,
-              { action: "applyState", state: this.state },
-              () => {
-                void chrome.runtime.lastError;
-              }
-            );
-          }
-        });
-      }
-      chrome.storage.local.set({ CloudyReader_ActiveManifest: this.state }, () => {
-        if (chrome.tabs) {
-          chrome.tabs.query({}, (tabs) => {
-            tabs.forEach((tab) => {
-              if (tab && tab.id && !tab.active) {
-                chrome.tabs.sendMessage(tab.id, { action: "applyState", state: this.state }, () => {
+        chrome.tabs.query(
+          { active: true, currentWindow: true },
+          (activeTabs) => {
+            if (activeTabs && activeTabs[0] && activeTabs[0].id) {
+              chrome.tabs.sendMessage(
+                activeTabs[0].id,
+                { action: "applyState", state: this.state },
+                () => {
                   void chrome.runtime.lastError;
-                });
-              }
+                },
+              );
+            }
+          },
+        );
+      }
+      chrome.storage.local.set(
+        { CloudyReader_ActiveManifest: this.state },
+        () => {
+          if (chrome.tabs) {
+            chrome.tabs.query({}, (tabs) => {
+              tabs.forEach((tab) => {
+                if (tab && tab.id && !tab.active) {
+                  chrome.tabs.sendMessage(
+                    tab.id,
+                    { action: "applyState", state: this.state },
+                    () => {
+                      void chrome.runtime.lastError;
+                    },
+                  );
+                }
+              });
             });
-          });
-        }
-      });
+          }
+        },
+      );
     }
   },
 
@@ -2705,15 +3050,23 @@ const CloudyEngine = {
           this.state.previousUiTheme = "blue";
           this.state.selectedTint = "off";
           this.state.shieldIntensity = 0;
-          this.state.static1 = JSON.parse(JSON.stringify(DEFAULT_STATIC_SETS.static1));
-          this.state.static2 = JSON.parse(JSON.stringify(DEFAULT_STATIC_SETS.static2));
-          this.state.autoMatch1 = JSON.parse(JSON.stringify(DEFAULT_AUTOMATCH_SETS.autoMatch1));
-          this.state.autoMatch2 = JSON.parse(JSON.stringify(DEFAULT_AUTOMATCH_SETS.autoMatch2));
+          this.state.static1 = JSON.parse(
+            JSON.stringify(DEFAULT_STATIC_SETS.static1),
+          );
+          this.state.static2 = JSON.parse(
+            JSON.stringify(DEFAULT_STATIC_SETS.static2),
+          );
+          this.state.autoMatch1 = JSON.parse(
+            JSON.stringify(DEFAULT_AUTOMATCH_SETS.autoMatch1),
+          );
+          this.state.autoMatch2 = JSON.parse(
+            JSON.stringify(DEFAULT_AUTOMATCH_SETS.autoMatch2),
+          );
           chrome.storage.local.set({ CloudyReader_ActiveManifest: this.state });
         }
 
         this.state.previousUiTheme = this.normalizeThemeId(
-          this.state.previousUiTheme || this.state.uiTheme || "blue"
+          this.state.previousUiTheme || this.state.uiTheme || "blue",
         );
 
         this.state.notesInHud = !!this.state.notesInHud;
@@ -2732,7 +3085,9 @@ const CloudyEngine = {
         }
         if (this.nodes.ksRhythm && this.state.kitchenRhythm) {
           this.nodes.ksRhythm.value = String(this.state.kitchenRhythm);
-          this.nodes.ksRhythmBadge.textContent = String(this.state.kitchenRhythm);
+          this.nodes.ksRhythmBadge.textContent = String(
+            this.state.kitchenRhythm,
+          );
         }
 
         this.updateAmbientUI();
@@ -2747,8 +3102,12 @@ const CloudyEngine = {
         this.state.fontSizeIndex = this.state.fontSizeIndex || 0;
         const sizeLabels = this.getSizeLabels();
         if (this.nodes.fontModeCycleBtn) {
-          this.nodes.fontModeCycleBtn.textContent = sizeLabels[this.state.fontSizeIndex] || "aA";
-          this.nodes.fontModeCycleBtn.classList.toggle("active-mode", this.state.fontSizeIndex !== 0);
+          this.nodes.fontModeCycleBtn.textContent =
+            sizeLabels[this.state.fontSizeIndex] || "aA";
+          this.nodes.fontModeCycleBtn.classList.toggle(
+            "active-mode",
+            this.state.fontSizeIndex !== 0,
+          );
         }
 
         this.state.adaptiveContrast = this.state.adaptiveContrast || false;
@@ -2756,7 +3115,8 @@ const CloudyEngine = {
         this.updateTypoControlRows();
 
         const initTint = this.state.selectedTint || "off";
-        const initIntensity = initTint === "off" ? 0 : this.state.shieldIntensity || 0;
+        const initIntensity =
+          initTint === "off" ? 0 : this.state.shieldIntensity || 0;
         this.nodes.shieldSlider.value = initIntensity;
         this.nodes.intensityDisplay.textContent = initIntensity + "%";
         this.updateTintCycleUI(initTint);
@@ -2791,10 +3151,13 @@ const CloudyEngine = {
           if (loadedIndex >= 21 && loadedIndex <= 24) {
             targetCategory = "custom";
           } else {
-            const activeBtn = document.querySelector('.font-btn[data-font-idx="' + loadedIndex + '"]');
+            const activeBtn = document.querySelector(
+              '.font-btn[data-font-idx="' + loadedIndex + '"]',
+            );
             if (activeBtn) {
               const parentRoster = activeBtn.closest(".font-roster");
-              if (parentRoster) targetCategory = parentRoster.id.replace("roster-", "");
+              if (parentRoster)
+                targetCategory = parentRoster.id.replace("roster-", "");
             }
           }
           if (targetCategory) {
@@ -2803,8 +3166,12 @@ const CloudyEngine = {
               r.classList.remove("active");
               r.classList.add("hidden");
             });
-            const targetTab = document.querySelector('.folder-tab[data-category="' + targetCategory + '"]');
-            const targetRoster = document.getElementById("roster-" + targetCategory);
+            const targetTab = document.querySelector(
+              '.folder-tab[data-category="' + targetCategory + '"]',
+            );
+            const targetRoster = document.getElementById(
+              "roster-" + targetCategory,
+            );
             if (targetTab) targetTab.classList.add("active");
             if (targetRoster) {
               targetRoster.classList.remove("hidden");
@@ -2814,9 +3181,13 @@ const CloudyEngine = {
         }
 
         this.nodes.sensoryRows.forEach((row) => {
+          
+          
           const id = row.getAttribute("data-tile-id");
           if (id === "solfeggio-freq") {
-            const activeAudioState = this.state.enabledTiles.find((t) => t.startsWith("solfeggio-freq-"));
+            const activeAudioState = this.state.enabledTiles.find((tile) =>
+              tile.startsWith("solfeggio-freq-"),
+            );
             if (activeAudioState) {
               const mode = parseInt(activeAudioState.split("-")[2], 10);
               row.setAttribute("data-audio-state", mode);
@@ -2826,7 +3197,10 @@ const CloudyEngine = {
               this.updateHzReadout(0);
             }
           } else {
-            row.setAttribute("data-state", this.state.enabledTiles.includes(id) ? "enabled" : "disabled");
+            row.setAttribute(
+              "data-state",
+              this.state.enabledTiles.includes(id) ? "enabled" : "disabled",
+            );
           }
         });
       });

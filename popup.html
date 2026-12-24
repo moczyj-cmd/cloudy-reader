@@ -15,24 +15,34 @@
             <img src="cloudy-icon.png" alt="" class="onboarding-icon" />
             <span>CLOUDY READER // QUICK TOUR</span>
           </div>
-          <span class="onboarding-step-badge" id="tourStepBadge">STEP 1 OF 4</span>
+          <span class="onboarding-step-badge" id="tourStepBadge"
+            >STEP 1 OF 4</span
+          >
         </div>
 
         <div class="onboarding-content">
-          <h2 class="onboarding-title" id="tourTitle">Welcome to Absolute Digital Ergonomics</h2>
+          <h2 class="onboarding-title" id="tourTitle">
+            Welcome to Absolute Digital Ergonomics
+          </h2>
           <p class="onboarding-body" id="tourBody">
-            Cloudy Reader is a 100% local, zero-telemetry workspace engineered to eliminate optical crowding and screen glare.
+            Cloudy Reader is a 100% local, zero-telemetry workspace engineered
+            to eliminate optical crowding and screen glare.
           </p>
           <div class="onboarding-Visual-hint" id="tourHintBox">
-            <span class="onboarding-hint-tag" id="tourHintTag">WORKSPACE LAYOUT</span>
+            <span class="onboarding-hint-tag" id="tourHintTag"
+              >WORKSPACE LAYOUT</span
+            >
             <span class="onboarding-hint-text" id="tourHintText">
-              Left Column: 6 collapsible feature suites • Right Column: Instant toggles, Screen Tinting &amp; Live HUD Inspector.
+              Left Column: 6 collapsible feature suites • Right Column: Instant
+              toggles, Screen Tinting &amp; Live HUD Inspector.
             </span>
           </div>
         </div>
 
         <div class="onboarding-footer">
-          <button type="button" class="onboarding-btn ghost" id="tourSkipBtn">Skip Tour</button>
+          <button type="button" class="onboarding-btn ghost" id="tourSkipBtn">
+            Skip Tour
+          </button>
           <div class="onboarding-dots" id="tourDots">
             <span class="tour-dot active" data-step="0"></span>
             <span class="tour-dot" data-step="1"></span>
@@ -40,8 +50,21 @@
             <span class="tour-dot" data-step="3"></span>
           </div>
           <div class="onboarding-nav-group">
-            <button type="button" class="onboarding-btn" id="tourPrevBtn" disabled>← Back</button>
-            <button type="button" class="onboarding-btn primary" id="tourNextBtn">Next →</button>
+            <button
+              type="button"
+              class="onboarding-btn"
+              id="tourPrevBtn"
+              disabled
+            >
+              ← Back
+            </button>
+            <button
+              type="button"
+              class="onboarding-btn primary"
+              id="tourNextBtn"
+            >
+              Next →
+            </button>
           </div>
         </div>
       </div>
@@ -53,7 +76,12 @@
 
       <div class="ambient-scroll-container">
         <!-- GREEN ZONE (525nm) -->
-        <div id="greenZone" class="ambient-zone green-zone" data-mode="cycle" data-step="1">
+        <div
+          id="greenZone"
+          class="ambient-zone green-zone"
+          data-mode="cycle"
+          data-step="1"
+        >
           <div class="zone-bg"></div>
           <div class="zone-content">
             <div class="zone-title">Green Lamp</div>
@@ -80,15 +108,21 @@
             <button class="hub-enter-btn">Select Environment</button>
             <div class="zone-controls" style="margin-top: 10px">
               <div class="glt-tile" id="btnBlueCoffee">
-                <span class="tile-label" style="font-size: 0.55rem">480nm STATIC</span>
+                <span class="tile-label" style="font-size: 0.55rem"
+                  >480nm STATIC</span
+                >
                 <div class="hz-readout">Static</div>
               </div>
               <div class="glt-tile active" id="btnBlueRezzed">
-                <span class="tile-label" style="font-size: 0.55rem">460nm BREATHE</span>
+                <span class="tile-label" style="font-size: 0.55rem"
+                  >460nm BREATHE</span
+                >
                 <div class="hz-readout">Breathe</div>
               </div>
               <div class="glt-tile" id="btnBlueCycle">
-                <span class="tile-label" style="font-size: 0.55rem">CYCLE BLEND</span>
+                <span class="tile-label" style="font-size: 0.55rem"
+                  >CYCLE BLEND</span
+                >
                 <div class="hz-readout">Blend Both</div>
               </div>
             </div>
@@ -97,22 +131,33 @@
         </div>
 
         <!-- AMBER ZONE (2700K/660nm) -->
-        <div id="amberZone" class="ambient-zone amber-zone" data-mode="breathe" data-step="1">
+        <div
+          id="amberZone"
+          class="ambient-zone amber-zone"
+          data-mode="breathe"
+          data-step="1"
+        >
           <div class="zone-bg"></div>
           <div class="zone-content">
             <div class="zone-title">Amber Lamp</div>
             <button class="hub-enter-btn">Select Environment</button>
             <div class="zone-controls" style="margin-top: 10px">
               <div class="glt-tile active" id="btnAmberBreathe">
-                <span class="tile-label" style="font-size: 0.55rem">660nm BREATHE</span>
+                <span class="tile-label" style="font-size: 0.55rem"
+                  >660nm BREATHE</span
+                >
                 <div class="hz-readout">660nm+2700K</div>
               </div>
               <div class="glt-tile" id="btnAmberStatic">
-                <span class="tile-label" style="font-size: 0.55rem">2700K STATIC</span>
+                <span class="tile-label" style="font-size: 0.55rem"
+                  >2700K STATIC</span
+                >
                 <div class="hz-readout">2700K Static</div>
               </div>
               <div class="glt-tile" id="btnAmberBlend">
-                <span class="tile-label" style="font-size: 0.55rem">CONE BREATHE</span>
+                <span class="tile-label" style="font-size: 0.55rem"
+                  >CONE BREATHE</span
+                >
                 <div class="hz-readout">Cone Breathe</div>
               </div>
             </div>
@@ -126,41 +171,114 @@
           <div class="kitchen-container">
             <div class="kitchen-header">
               <span class="kitchen-main-title">The Light Kitchen</span>
-              <button class="hub-enter-btn" style="margin-top: 0; padding: 4px 10px; font-size: 0.62rem;">Full View</button>
+              <button
+                class="hub-enter-btn"
+                style="margin-top: 0; padding: 4px 10px; font-size: 0.62rem"
+              >
+                Full View
+              </button>
             </div>
             <div class="kitchen-subtitle">
               Click any bay to toggle or stamp your current slider wavelength:
             </div>
             <div class="kitchen-bays-row" id="kitchenBaysRow">
-              <button class="kitchen-slot-btn active" data-slot="0" data-wl="460" data-temp="4600" title="460nm Deep Blue">460nm</button>
-              <button class="kitchen-slot-btn active" data-slot="1" data-wl="480" data-temp="5000" title="480nm Sky Cyan">480nm</button>
-              <button class="kitchen-slot-btn active" data-slot="2" data-wl="525" data-temp="5500" title="525nm Pure Green">525nm</button>
-              <button class="kitchen-slot-btn active" data-slot="3" data-wl="660" data-temp="2700" title="660nm Deep Amber-Red">660nm</button>
-              <button class="kitchen-slot-btn empty" data-slot="4" title="Click to stamp current slider wavelength">+</button>
+              <button
+                class="kitchen-slot-btn active"
+                data-slot="0"
+                data-wl="460"
+                data-temp="4600"
+                title="460nm Deep Blue"
+              >
+                460nm
+              </button>
+              <button
+                class="kitchen-slot-btn active"
+                data-slot="1"
+                data-wl="480"
+                data-temp="5000"
+                title="480nm Sky Cyan"
+              >
+                480nm
+              </button>
+              <button
+                class="kitchen-slot-btn active"
+                data-slot="2"
+                data-wl="525"
+                data-temp="5500"
+                title="525nm Pure Green"
+              >
+                525nm
+              </button>
+              <button
+                class="kitchen-slot-btn active"
+                data-slot="3"
+                data-wl="660"
+                data-temp="2700"
+                title="660nm Deep Amber-Red"
+              >
+                660nm
+              </button>
+              <button
+                class="kitchen-slot-btn empty"
+                data-slot="4"
+                title="Click to stamp current slider wavelength"
+              >
+                +
+              </button>
             </div>
             <div class="kitchen-readout-grid">
               <div class="readout-cell">
-                <span class="readout-label">PHASE</span><span class="readout-val" id="kReadoutPhase">Inhale / Peak</span>
+                <span class="readout-label">PHASE</span
+                ><span class="readout-val" id="kReadoutPhase"
+                  >Inhale / Peak</span
+                >
               </div>
               <div class="readout-cell">
-                <span class="readout-label">INTENSITY</span><span class="readout-val" id="kReadoutIntensity">57%</span>
+                <span class="readout-label">INTENSITY</span
+                ><span class="readout-val" id="kReadoutIntensity">57%</span>
               </div>
               <div class="readout-cell">
-                <span class="readout-label">TARGET WAVELENGTH</span><span class="readout-val" id="kReadoutWl">480 nm</span>
+                <span class="readout-label">TARGET WAVELENGTH</span
+                ><span class="readout-val" id="kReadoutWl">480 nm</span>
               </div>
               <div class="readout-cell">
-                <span class="readout-label">COLOR TEMP</span><span class="readout-val" id="kReadoutTemp">4600 K</span>
+                <span class="readout-label">COLOR TEMP</span
+                ><span class="readout-val" id="kReadoutTemp">4600 K</span>
               </div>
             </div>
             <div class="kitchen-slider-stack">
               <div class="kitchen-slider-row">
-                <span class="ks-label">Wavelength (nm)</span><input type="range" id="ksWavelength" min="460" max="660" step="20" value="480" /><span class="ks-val-badge" id="ksWlBadge">480</span>
+                <span class="ks-label">Wavelength (nm)</span
+                ><input
+                  type="range"
+                  id="ksWavelength"
+                  min="460"
+                  max="660"
+                  step="20"
+                  value="480"
+                /><span class="ks-val-badge" id="ksWlBadge">480</span>
               </div>
               <div class="kitchen-slider-row">
-                <span class="ks-label">Color Temp (K)</span><input type="range" id="ksColorTemp" min="2700" max="6500" step="100" value="4600" /><span class="ks-val-badge" id="ksTempBadge">4600</span>
+                <span class="ks-label">Color Temp (K)</span
+                ><input
+                  type="range"
+                  id="ksColorTemp"
+                  min="2700"
+                  max="6500"
+                  step="100"
+                  value="4600"
+                /><span class="ks-val-badge" id="ksTempBadge">4600</span>
               </div>
               <div class="kitchen-slider-row">
-                <span class="ks-label">Rhythm (s)</span><input type="range" id="ksRhythm" min="4" max="16" step="2" value="12" /><span class="ks-val-badge" id="ksRhythmBadge">12</span>
+                <span class="ks-label">Rhythm (s)</span
+                ><input
+                  type="range"
+                  id="ksRhythm"
+                  min="4"
+                  max="16"
+                  step="2"
+                  value="12"
+                /><span class="ks-val-badge" id="ksRhythmBadge">12</span>
               </div>
             </div>
           </div>
@@ -169,8 +287,12 @@
       </div>
 
       <div class="ambient-global-actions">
-        <button id="ambientExpandBtn" class="glt-action-btn">Expand Window</button>
-        <button id="ambientFullScreenBtn" class="glt-action-btn">Full Screen (Webpage)</button>
+        <button id="ambientExpandBtn" class="glt-action-btn">
+          Expand Window
+        </button>
+        <button id="ambientFullScreenBtn" class="glt-action-btn">
+          Full Screen (Webpage)
+        </button>
       </div>
       <div class="glt-close-text">Click screen to return to Hub</div>
     </div>
@@ -180,7 +302,16 @@
       <!-- CLEAN TOP BAR -->
       <header class="app-header">
         <h1 class="header-title">
-          <img src="cloudy-icon.png" alt="" style="width: 18px; height: 18px; margin-right: 7px; object-fit: contain;" />
+          <img
+            src="cloudy-icon.png"
+            alt=""
+            style="
+              width: 18px;
+              height: 18px;
+              margin-right: 7px;
+              object-fit: contain;
+            "
+          />
           Cloudy Reader
         </h1>
         <div style="display: flex; align-items: center; gap: 6px">
@@ -188,7 +319,19 @@
             class="tint-btn override-btn"
             id="quickTourBtn"
             data-tooltip="Quick Tour: Launch the interactive 4-step walkthrough of Cloudy Reader's core features."
-            style="margin: 0; padding: 4px 8px; font-size: 0.72rem; font-weight: 800; border-radius: 4px; width: auto; height: 24px; display: flex; align-items: center; justify-content: center; color: var(--text-muted);"
+            style="
+              margin: 0;
+              padding: 4px 8px;
+              font-size: 0.72rem;
+              font-weight: 800;
+              border-radius: 4px;
+              width: auto;
+              height: 24px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              color: var(--text-muted);
+            "
           >
             ?
           </button>
@@ -196,7 +339,18 @@
             class="tint-btn override-btn"
             id="masterPowerBtn"
             data-tooltip="Master Power: Click to instantly clear all settings and return to native browser rendering."
-            style="margin: 0; padding: 4px 8px; font-size: 0.78rem; border-radius: 4px; width: auto; height: 24px; display: flex; align-items: center; justify-content: center; color: var(--app-accent);"
+            style="
+              margin: 0;
+              padding: 4px 8px;
+              font-size: 0.78rem;
+              border-radius: 4px;
+              width: auto;
+              height: 24px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              color: var(--app-accent);
+            "
           >
             ⏻
           </button>
@@ -211,11 +365,11 @@
         <div class="workspace-left">
           <!-- ACCORDION 1: ABOUT CLOUDY READER (Sovereign Manifesto) -->
           <div class="accordion-section" id="accAbout">
-                     <div
-           class="accordion-header"
-           data-acc-target="accAbout"
-           data-tooltip="About Cloudy Reader: View the air-gapped architecture overview, ergonomic disclaimer, and open-source font license registry."
-         >
+            <div
+              class="accordion-header"
+              data-acc-target="accAbout"
+              data-tooltip="About Cloudy Reader: View the air-gapped architecture overview, ergonomic disclaimer, and open-source font license registry."
+            >
               <div class="accordion-title-wrap">
                 <span class="acc-arrow">▸</span>
                 <span class="panel-label">ABOUT CLOUDY READER</span>
@@ -225,52 +379,86 @@
             <div class="accordion-body">
               <div class="manifesto-card">
                 <div class="manifesto-header">
-                  <img src="cloudy-icon.png" alt="" style="width: 14px; height: 14px; object-fit: contain" />
+                  <img
+                    src="cloudy-icon.png"
+                    alt=""
+                    style="width: 14px; height: 14px; object-fit: contain"
+                  />
                   The Cloudy Architecture
                 </div>
                 <div class="manifesto-body">
-                  <p style="margin-bottom: 4px; color: #d4d4d8; font-weight: 700;">
+                  <p
+                    style="margin-bottom: 4px; color: #d4d4d8; font-weight: 700"
+                  >
                     Core Philosophy: Absolute Digital Ergonomics
                   </p>
-                  <p style="margin-bottom: 6px;">
+                  <p style="margin-bottom: 6px">
                     Built to eliminate optical crowding, harsh screen glare, and
-                    reading fatigue. Cloudy Reader is a universal desktop environment
-                    engineered to make long-form reading, threat analysis, and study
-                    sessions completely frictionless.
+                    reading fatigue. Cloudy Reader is a universal desktop
+                    environment engineered to make long-form reading, threat
+                    analysis, and study sessions completely frictionless.
                   </p>
-                  <p style="margin-bottom: 4px; color: #d4d4d8; font-weight: 700;">
+                  <p
+                    style="margin-bottom: 4px; color: #d4d4d8; font-weight: 700"
+                  >
                     100% Air-Gapped &amp; Sovereign
                   </p>
-                  <p style="margin-bottom: 6px;">
-                    Zero telemetry. Zero external CDNs. Zero tracking scripts. Every
-                    typeface, focus tone, and display adjustment executes strictly on
-                    your local machine—pure utility, absolute privacy, and zero
-                    network footprint.
+                  <p style="margin-bottom: 6px">
+                    Zero telemetry. Zero external CDNs. Zero tracking scripts.
+                    Every typeface, focus tone, and display adjustment executes
+                    strictly on your local machine—pure utility, absolute
+                    privacy, and zero network footprint.
                   </p>
                   <div class="about-divider"></div>
-                  <p style="color: #888; font-size: 0.54rem; line-height: 1.32;">
+                  <p style="color: #888; font-size: 0.54rem; line-height: 1.32">
                     <em
                       >Cloudy Reader is a personal client-side display and audio
-                      preference utility, not a medical device or a certified ADA /
-                      WCAG / Section 508 compliance overlay. All controls adjust
-                      mechanical display and acoustic parameters only and are not
-                      intended to diagnose, treat, cure, or prevent any clinical
-                      condition. Use is entirely at your own risk; by using this
-                      extension, you agree to these terms.</em
+                      preference utility, not a medical device or a certified
+                      ADA / WCAG / Section 508 compliance overlay. All controls
+                      adjust mechanical display and acoustic parameters only and
+                      are not intended to diagnose, treat, cure, or prevent any
+                      clinical condition. Use is entirely at your own risk; by
+                      using this extension, you agree to these terms.</em
                     >
                   </p>
-                  <div style="text-align: center; margin-top: 7px;">
+                  <div style="text-align: center; margin-top: 7px">
                     <a
                       href="legal.html"
                       target="_blank"
                       rel="noopener noreferrer"
-                      style="color: var(--app-accent); font-size: 0.55rem; text-decoration: none; font-weight: 700; letter-spacing: 0.4px; border: 1px solid var(--bg-border); padding: 3px 9px; border-radius: 4px; background: var(--bg-main); display: inline-block;"
+                      style="
+                        color: var(--app-accent);
+                        font-size: 0.55rem;
+                        text-decoration: none;
+                        font-weight: 700;
+                        letter-spacing: 0.4px;
+                        border: 1px solid var(--bg-border);
+                        padding: 3px 9px;
+                        border-radius: 4px;
+                        background: var(--bg-main);
+                        display: inline-block;
+                      "
                     >
                       View Legal, ADA, Privacy &amp; Font Licenses ↗
                     </a>
                   </div>
-                  <div style="text-align: center; margin-top: 6px; padding-top: 4px; border-top: 1px solid var(--bg-border)">
-                    <span style="font-family: monospace; font-size: 0.5rem; color: var(--text-muted); letter-spacing: 2px; opacity: 0.5">
+                  <div
+                    style="
+                      text-align: center;
+                      margin-top: 6px;
+                      padding-top: 4px;
+                      border-top: 1px solid var(--bg-border);
+                    "
+                  >
+                    <span
+                      style="
+                        font-family: monospace;
+                        font-size: 0.5rem;
+                        color: var(--text-muted);
+                        letter-spacing: 2px;
+                        opacity: 0.5;
+                      "
+                    >
                       // ENGINEERED IN AUSTIN, TX
                     </span>
                   </div>
@@ -281,11 +469,11 @@
 
           <!-- ACCORDION 2: TYPOGRAPHY SUITE -->
           <div class="accordion-section" id="accTypography">
-                     <div
-           class="accordion-header"
-           data-acc-target="accTypography"
-           data-tooltip="Typography Suite: Switch across 20 local open-source fonts (Power, Wellness, Tech, Scholar) plus Custom Static Sets and Auto-Match pairs."
-         >
+            <div
+              class="accordion-header"
+              data-acc-target="accTypography"
+              data-tooltip="Typography Suite: Many sites still default to legacy typefaces built for 1990s low-DPI CRTs. Cloudy Reader replaces them with 20 local .woff2 open-source fonts (Power, Wellness, Tech, Scholar) plus Custom Static Sets and Auto-Match pairs—100% local, zero outbound telemetry."
+            >
               <div class="accordion-title-wrap">
                 <span class="acc-arrow">▸</span>
                 <span class="panel-label">TYPOGRAPHY SUITE</span>
@@ -296,45 +484,89 @@
               <div class="typo-folder-system">
                 <!-- TIER 1: The Category Tabs -->
                 <div class="folder-tabs">
-                  <button class="folder-tab active" data-category="power">POWER</button>
-                  <button class="folder-tab" data-category="wellness">WELLNESS</button>
+                  <button class="folder-tab active" data-category="power">
+                    POWER
+                  </button>
+                  <button class="folder-tab" data-category="wellness">
+                    WELLNESS
+                  </button>
                   <button class="folder-tab" data-category="tech">TECH</button>
-                  <button class="folder-tab" data-category="scholar">SCHOLAR</button>
-                  <button class="folder-tab" data-category="custom">CUSTOM</button>
+                  <button class="folder-tab" data-category="scholar">
+                    SCHOLAR
+                  </button>
+                  <button class="folder-tab" data-category="custom">
+                    CUSTOM
+                  </button>
                 </div>
 
                 <!-- TIER 2: The Submenu Box -->
                 <div class="folder-content-box">
                   <div class="font-roster active" id="roster-power">
-                    <button class="font-btn active" data-font-idx="0">Native UI</button>
-                    <button class="font-btn" data-font-idx="1">Source Sans</button>
-                    <button class="font-btn" data-font-idx="2">Noto Sans</button>
+                    <button class="font-btn active" data-font-idx="0">
+                      Native UI
+                    </button>
+                    <button class="font-btn" data-font-idx="1">
+                      Source Sans
+                    </button>
+                    <button class="font-btn" data-font-idx="2">
+                      Noto Sans
+                    </button>
                     <button class="font-btn" data-font-idx="3">Atkinson</button>
-                    <button class="font-btn" data-font-idx="4">Ubuntu Sans</button>
+                    <button class="font-btn" data-font-idx="4">
+                      Ubuntu Sans
+                    </button>
                     <button class="font-btn" data-font-idx="5">IBM Plex</button>
                   </div>
                   <div class="font-roster hidden" id="roster-wellness">
-                    <button class="font-btn" data-font-idx="0">Native UI</button>
-                    <button class="font-btn" data-font-idx="6">Jakarta Sans</button>
+                    <button class="font-btn" data-font-idx="0">
+                      Native UI
+                    </button>
+                    <button class="font-btn" data-font-idx="6">
+                      Jakarta Sans
+                    </button>
                     <button class="font-btn" data-font-idx="7">Andika</button>
                     <button class="font-btn" data-font-idx="8">Lexend</button>
-                    <button class="font-btn" data-font-idx="9">OpenDyslexic</button>
+                    <button class="font-btn" data-font-idx="9">
+                      OpenDyslexic
+                    </button>
                     <button class="font-btn" data-font-idx="10">Verdana</button>
                   </div>
                   <div class="font-roster hidden" id="roster-tech">
-                    <button class="font-btn" data-font-idx="0">Native UI</button>
-                    <button class="font-btn" data-font-idx="11">Cascadia</button>
-                    <button class="font-btn" data-font-idx="12">Ubuntu Mono</button>
-                    <button class="font-btn" data-font-idx="13">Fira Code</button>
-                    <button class="font-btn" data-font-idx="14">Source Code</button>
-                    <button class="font-btn" data-font-idx="15">IBM Plex Mono</button>
+                    <button class="font-btn" data-font-idx="0">
+                      Native UI
+                    </button>
+                    <button class="font-btn" data-font-idx="11">
+                      Cascadia
+                    </button>
+                    <button class="font-btn" data-font-idx="12">
+                      Ubuntu Mono
+                    </button>
+                    <button class="font-btn" data-font-idx="13">
+                      Fira Code
+                    </button>
+                    <button class="font-btn" data-font-idx="14">
+                      Source Code
+                    </button>
+                    <button class="font-btn" data-font-idx="15">
+                      IBM Plex Mono
+                    </button>
                   </div>
                   <div class="font-roster hidden" id="roster-scholar">
-                    <button class="font-btn" data-font-idx="0">Native UI</button>
-                    <button class="font-btn" data-font-idx="16">Source Serif</button>
-                    <button class="font-btn" data-font-idx="17">Literata</button>
-                    <button class="font-btn" data-font-idx="18">EB Garamond</button>
-                    <button class="font-btn" data-font-idx="19">Palatino</button>
+                    <button class="font-btn" data-font-idx="0">
+                      Native UI
+                    </button>
+                    <button class="font-btn" data-font-idx="16">
+                      Source Serif
+                    </button>
+                    <button class="font-btn" data-font-idx="17">
+                      Literata
+                    </button>
+                    <button class="font-btn" data-font-idx="18">
+                      EB Garamond
+                    </button>
+                    <button class="font-btn" data-font-idx="19">
+                      Palatino
+                    </button>
                     <button class="font-btn" data-font-idx="20">Lora</button>
                   </div>
 
@@ -344,13 +576,25 @@
                       <!-- Left Column: Static Custom Sets 1 & 2 -->
                       <div class="custom-static-col">
                         <span class="custom-col-title">STATIC SETS</span>
-                        <button class="font-btn static-set-btn" id="customDeckBtn1" data-font-idx="21">
+                        <button
+                          class="font-btn static-set-btn"
+                          id="customDeckBtn1"
+                          data-font-idx="21"
+                        >
                           <span class="static-set-tag">SET 1</span>
-                          <span class="static-set-name" id="deckStaticName1">Streamline</span>
+                          <span class="static-set-name" id="deckStaticName1"
+                            >Streamline</span
+                          >
                         </button>
-                        <button class="font-btn static-set-btn" id="customDeckBtn2" data-font-idx="22">
+                        <button
+                          class="font-btn static-set-btn"
+                          id="customDeckBtn2"
+                          data-font-idx="22"
+                        >
                           <span class="static-set-tag">SET 2</span>
-                          <span class="static-set-name" id="deckStaticName2">E-Reader</span>
+                          <span class="static-set-name" id="deckStaticName2"
+                            >E-Reader</span
+                          >
                         </button>
                         <button
                           class="tint-btn override-btn"
@@ -369,22 +613,33 @@
                       <!-- Right Column: Dual Auto-Match -->
                       <div class="custom-automatch-col">
                         <div class="am-deck-header">
-                          <span class="custom-col-title" id="deckAmSetLabel">AUTO-MATCH 1</span>
+                          <span class="custom-col-title" id="deckAmSetLabel"
+                            >AUTO-MATCH 1</span
+                          >
                           <div class="cycle-arrows">
                             <span class="cycle-arrow" id="deckAmPrev">◀</span>
                             <span class="cycle-arrow" id="deckAmNext">▶</span>
                           </div>
                         </div>
 
-                        <button type="button" class="auto-match-container font-btn" id="autoMatchDeckBtn" data-font-idx="23">
+                        <button
+                          type="button"
+                          class="auto-match-container font-btn"
+                          id="autoMatchDeckBtn"
+                          data-font-idx="23"
+                        >
                           <div class="am-card" id="amDeckLightCard">
                             <span class="am-title">☼ LIGHT BG</span>
-                            <span class="am-value" id="amDeckLightName">Paper</span>
+                            <span class="am-value" id="amDeckLightName"
+                              >Paper</span
+                            >
                           </div>
                           <div class="am-link-icon">⮀</div>
                           <div class="am-card" id="amDeckDarkCard">
                             <span class="am-title">☾ DARK BG</span>
-                            <span class="am-value" id="amDeckDarkName">Dark BG</span>
+                            <span class="am-value" id="amDeckDarkName"
+                              >Dark BG</span
+                            >
                           </div>
                         </button>
                       </div>
@@ -410,20 +665,39 @@
 
             <div class="accordion-body">
               <div class="lamp-accordion-grid">
-                <button type="button" class="tint-btn lamp-quick-btn" data-lamp-Quick="green">
-                  <span class="lamp-dot" style="background: #00ff00;"></span>
+                <button
+                  type="button"
+                  class="tint-btn lamp-quick-btn"
+                  data-lamp-Quick="green"
+                >
+                  <span class="lamp-dot" style="background: #00ff00"></span>
                   Green 525nm
                 </button>
-                <button type="button" class="tint-btn lamp-quick-btn" data-lamp-Quick="blue">
-                  <span class="lamp-dot" style="background: #00bfff;"></span>
+                <button
+                  type="button"
+                  class="tint-btn lamp-quick-btn"
+                  data-lamp-Quick="blue"
+                >
+                  <span class="lamp-dot" style="background: #00bfff"></span>
                   Blue 480nm
                 </button>
-                <button type="button" class="tint-btn lamp-quick-btn" data-lamp-Quick="amber">
-                  <span class="lamp-dot" style="background: #ffa657;"></span>
+                <button
+                  type="button"
+                  class="tint-btn lamp-quick-btn"
+                  data-lamp-Quick="amber"
+                >
+                  <span class="lamp-dot" style="background: #ffa657"></span>
                   Amber 2700K
                 </button>
-                <button type="button" class="tint-btn lamp-quick-btn" data-lamp-Quick="kitchen">
-                  <span class="lamp-dot" style="background: var(--app-accent);"></span>
+                <button
+                  type="button"
+                  class="tint-btn lamp-quick-btn"
+                  data-lamp-Quick="kitchen"
+                >
+                  <span
+                    class="lamp-dot"
+                    style="background: var(--app-accent)"
+                  ></span>
                   Light Kitchen
                 </button>
               </div>
@@ -432,7 +706,14 @@
                 class="tint-btn override-btn"
                 id="ambientToggle"
                 data-tooltip="Atmosphere Lamp Hub: Enter the full-spectrum environmental lighting control hub."
-                style="width: 100%; margin-top: 6px; font-size: 0.62rem; font-weight: 700; border-color: var(--app-accent); color: #d4d4d8;"
+                style="
+                  width: 100%;
+                  margin-top: 6px;
+                  font-size: 0.62rem;
+                  font-weight: 700;
+                  border-color: var(--app-accent);
+                  color: #d4d4d8;
+                "
               >
                 Open Full Atmosphere Hub ↗
               </button>
@@ -456,15 +737,29 @@
               <div class="customization-stack">
                 <!-- 1. GLOBAL UI THEME -->
                 <div class="cust-block">
-                  <div class="shield-header" style="justify-content: flex-start; gap: 8px; width: 100%">
-                    <span class="panel-label" style="display: flex; align-items: center; gap: 6px">
+                  <div
+                    class="shield-header"
+                    style="justify-content: flex-start; gap: 8px; width: 100%"
+                  >
+                    <span
+                      class="panel-label"
+                      style="display: flex; align-items: center; gap: 6px"
+                    >
                       <span class="cust-sec-title">UI THEME</span>
                       <div class="cycle-arrows">
                         <span class="cycle-arrow" id="themePrev">◀</span>
                         <span class="cycle-arrow" id="themeNext">▶</span>
                       </div>
                     </span>
-                    <span id="activeThemeDisplay" style="font-size: 0.6rem; color: var(--app-accent); font-weight: 800; margin-left: auto">
+                    <span
+                      id="activeThemeDisplay"
+                      style="
+                        font-size: 0.6rem;
+                        color: var(--app-accent);
+                        font-weight: 800;
+                        margin-left: auto;
+                      "
+                    >
                       BLUE
                     </span>
                   </div>
@@ -474,7 +769,9 @@
                 <div class="cust-block">
                   <div class="cust-top-row">
                     <span class="panel-label cust-title-group">
-                      <span id="customSetLabel" class="cust-sec-title">CUSTOM SET 1</span>
+                      <span id="customSetLabel" class="cust-sec-title"
+                        >CUSTOM SET 1</span
+                      >
                       <div class="cycle-arrows">
                         <span class="cycle-arrow" id="customSetPrev">◀</span>
                         <span class="cycle-arrow" id="customSetNext">▶</span>
@@ -501,9 +798,21 @@
                     >
                       ↺
                     </button>
-                    <select id="c-font" class="tint-btn override-btn vault-select"></select>
-                    <select id="c-size" class="tint-btn override-btn vault-select"></select>
-                    <button type="button" id="c-theme" class="tint-btn override-btn vault-btn-ellipsis">Theme: Blue</button>
+                    <select
+                      id="c-font"
+                      class="tint-btn override-btn vault-select"
+                    ></select>
+                    <select
+                      id="c-size"
+                      class="tint-btn override-btn vault-select"
+                    ></select>
+                    <button
+                      type="button"
+                      id="c-theme"
+                      class="tint-btn override-btn vault-btn-ellipsis"
+                    >
+                      Theme: Blue
+                    </button>
                   </div>
 
                   <!-- Row 2: Kinetic (T) + Contrast (◐) + Tint Mode + Tint % Slider -->
@@ -513,7 +822,7 @@
                       class="tint-btn override-btn cust-icon-btn"
                       id="c-kinetic"
                       data-tooltip="Static Set Kinetic Focus: Toggle word-start bolding for this Static Set."
-                      style="font-family: Georgia, serif;"
+                      style="font-family: Georgia, serif"
                     >
                       T
                     </button>
@@ -533,8 +842,17 @@
                     >
                       Tint: Off
                     </button>
-                    <div class="custom-tint-gauge" data-tooltip="Static Set Tint Intensity: Drag to set the exact tint percentage.">
-                      <input type="range" id="c-tint-slider" min="0" max="100" value="0" />
+                    <div
+                      class="custom-tint-gauge"
+                      data-tooltip="Static Set Tint Intensity: Drag to set the exact tint percentage."
+                    >
+                      <input
+                        type="range"
+                        id="c-tint-slider"
+                        min="0"
+                        max="100"
+                        value="0"
+                      />
                       <span id="c-tint-val" class="custom-tint-val">0%</span>
                     </div>
                   </div>
@@ -544,7 +862,9 @@
                 <div class="cust-block">
                   <div class="cust-top-row">
                     <span class="panel-label cust-title-group">
-                      <span id="amVaultLabel" class="cust-sec-title">AUTO-MATCH 1</span>
+                      <span id="amVaultLabel" class="cust-sec-title"
+                        >AUTO-MATCH 1</span
+                      >
                       <div class="cycle-arrows">
                         <span class="cycle-arrow" id="amVaultPrev">◀</span>
                         <span class="cycle-arrow" id="amVaultNext">▶</span>
@@ -582,8 +902,14 @@
                     >
                       ↺
                     </button>
-                    <select id="am-font" class="tint-btn override-btn vault-select"></select>
-                    <select id="am-size" class="tint-btn override-btn vault-select"></select>
+                    <select
+                      id="am-font"
+                      class="tint-btn override-btn vault-select"
+                    ></select>
+                    <select
+                      id="am-size"
+                      class="tint-btn override-btn vault-select"
+                    ></select>
                     <button
                       type="button"
                       id="am-theme"
@@ -601,7 +927,7 @@
                       class="tint-btn override-btn cust-icon-btn"
                       id="am-kinetic"
                       data-tooltip="Auto-Match Kinetic Focus: Toggle word-start bolding for the selected Light/Dark side."
-                      style="font-family: Georgia, serif;"
+                      style="font-family: Georgia, serif"
                     >
                       T
                     </button>
@@ -621,8 +947,18 @@
                     >
                       Tint: Off
                     </button>
-                    <div class="custom-tint-gauge" id="am-tint-gauge" data-tooltip="Auto-Match Tint Intensity: Drag to set the exact tint percentage for the selected side.">
-                      <input type="range" id="am-tint-slider" min="0" max="100" value="0" />
+                    <div
+                      class="custom-tint-gauge"
+                      id="am-tint-gauge"
+                      data-tooltip="Auto-Match Tint Intensity: Drag to set the exact tint percentage for the selected side."
+                    >
+                      <input
+                        type="range"
+                        id="am-tint-slider"
+                        min="0"
+                        max="100"
+                        value="0"
+                      />
                       <span id="am-tint-val" class="custom-tint-val">0%</span>
                     </div>
                   </div>
@@ -630,8 +966,18 @@
 
                 <!-- 4. FONT SIZE MATRIX -->
                 <div class="cust-block">
-                  <span class="panel-label cust-sec-title" style="margin-bottom: 4px;">FONT SIZE MATRIX</span>
-                  <div style="display: grid; grid-template-columns: 25px 1fr 1fr 1fr; gap: 4px">
+                  <span
+                    class="panel-label cust-sec-title"
+                    style="margin-bottom: 4px"
+                    >FONT SIZE MATRIX</span
+                  >
+                  <div
+                    style="
+                      display: grid;
+                      grid-template-columns: 25px 1fr 1fr 1fr;
+                      gap: 4px;
+                    "
+                  >
                     <button
                       type="button"
                       class="tint-btn override-btn cust-icon-btn"
@@ -640,13 +986,22 @@
                     >
                       ↺
                     </button>
-                    <select class="tint-btn override-btn font-dropdown vault-select" id="fontDrop1">
+                    <select
+                      class="tint-btn override-btn font-dropdown vault-select"
+                      id="fontDrop1"
+                    >
                       <option value="14">14</option>
                     </select>
-                    <select class="tint-btn override-btn font-dropdown vault-select" id="fontDrop2">
+                    <select
+                      class="tint-btn override-btn font-dropdown vault-select"
+                      id="fontDrop2"
+                    >
                       <option value="17">17</option>
                     </select>
-                    <select class="tint-btn override-btn font-dropdown vault-select" id="fontDrop3">
+                    <select
+                      class="tint-btn override-btn font-dropdown vault-select"
+                      id="fontDrop3"
+                    >
                       <option value="22">22</option>
                     </select>
                   </div>
@@ -655,7 +1010,7 @@
             </div>
           </div>
 
-                    <!-- ACCORDION 5: CALCULATOR -->
+          <!-- ACCORDION 5: CALCULATOR -->
           <div class="accordion-section" id="accCalculator">
             <div
               class="accordion-header"
@@ -669,7 +1024,7 @@
             </div>
 
             <div class="accordion-body">
-                            <div class="calc-container" role="region" aria-label="Calculator">
+              <div class="calc-container" role="region" aria-label="Calculator">
                 <button
                   type="button"
                   class="calc-display"
@@ -678,40 +1033,208 @@
                   data-tooltip="Calculator Readout: Click or press Enter/Space while focused to copy the current value to your clipboard."
                 >
                   <div class="calc-expr" id="calcExpr" aria-hidden="true"></div>
-                  <div class="calc-val" id="calcVal" aria-live="polite" aria-atomic="true">0</div>
+                  <div
+                    class="calc-val"
+                    id="calcVal"
+                    aria-live="polite"
+                    aria-atomic="true"
+                  >
+                    0
+                  </div>
                 </button>
 
                 <div class="calc-grid" id="calcGrid">
-                  <button type="button" class="calc-btn calc-fn" data-calc-action="clear" data-calc-key="c" aria-label="Clear">C</button>
-                  <button type="button" class="calc-btn calc-fn" data-calc-action="backspace" data-calc-key="Backspace" aria-label="Backspace">⌫</button>
-                  <button type="button" class="calc-btn calc-fn" data-calc-action="percent" data-calc-key="%" aria-label="Percent">%</button>
-                  <button type="button" class="calc-btn calc-op" data-calc-action="op" data-calc-val="/" data-calc-key="/" aria-label="Divide">÷</button>
+                  <button
+                    type="button"
+                    class="calc-btn calc-fn"
+                    data-calc-action="clear"
+                    data-calc-key="c"
+                    aria-label="Clear"
+                  >
+                    C
+                  </button>
+                  <button
+                    type="button"
+                    class="calc-btn calc-fn"
+                    data-calc-action="backspace"
+                    data-calc-key="Backspace"
+                    aria-label="Backspace"
+                  >
+                    ⌫
+                  </button>
+                  <button
+                    type="button"
+                    class="calc-btn calc-fn"
+                    data-calc-action="percent"
+                    data-calc-key="%"
+                    aria-label="Percent"
+                  >
+                    %
+                  </button>
+                  <button
+                    type="button"
+                    class="calc-btn calc-op"
+                    data-calc-action="op"
+                    data-calc-val="/"
+                    data-calc-key="/"
+                    aria-label="Divide"
+                  >
+                    ÷
+                  </button>
 
-                  <button type="button" class="calc-btn" data-calc-action="digit" data-calc-val="7" data-calc-key="7">7</button>
-                  <button type="button" class="calc-btn" data-calc-action="digit" data-calc-val="8" data-calc-key="8">8</button>
-                  <button type="button" class="calc-btn" data-calc-action="digit" data-calc-val="9" data-calc-key="9">9</button>
-                  <button type="button" class="calc-btn calc-op" data-calc-action="op" data-calc-val="*" data-calc-key="*" aria-label="Multiply">×</button>
+                  <button
+                    type="button"
+                    class="calc-btn"
+                    data-calc-action="digit"
+                    data-calc-val="7"
+                    data-calc-key="7"
+                  >
+                    7
+                  </button>
+                  <button
+                    type="button"
+                    class="calc-btn"
+                    data-calc-action="digit"
+                    data-calc-val="8"
+                    data-calc-key="8"
+                  >
+                    8
+                  </button>
+                  <button
+                    type="button"
+                    class="calc-btn"
+                    data-calc-action="digit"
+                    data-calc-val="9"
+                    data-calc-key="9"
+                  >
+                    9
+                  </button>
+                  <button
+                    type="button"
+                    class="calc-btn calc-op"
+                    data-calc-action="op"
+                    data-calc-val="*"
+                    data-calc-key="*"
+                    aria-label="Multiply"
+                  >
+                    ×
+                  </button>
 
-                  <button type="button" class="calc-btn" data-calc-action="digit" data-calc-val="4" data-calc-key="4">4</button>
-                  <button type="button" class="calc-btn" data-calc-action="digit" data-calc-val="5" data-calc-key="5">5</button>
-                  <button type="button" class="calc-btn" data-calc-action="digit" data-calc-val="6" data-calc-key="6">6</button>
-                  <button type="button" class="calc-btn calc-op" data-calc-action="op" data-calc-val="-" data-calc-key="-" aria-label="Subtract">−</button>
+                  <button
+                    type="button"
+                    class="calc-btn"
+                    data-calc-action="digit"
+                    data-calc-val="4"
+                    data-calc-key="4"
+                  >
+                    4
+                  </button>
+                  <button
+                    type="button"
+                    class="calc-btn"
+                    data-calc-action="digit"
+                    data-calc-val="5"
+                    data-calc-key="5"
+                  >
+                    5
+                  </button>
+                  <button
+                    type="button"
+                    class="calc-btn"
+                    data-calc-action="digit"
+                    data-calc-val="6"
+                    data-calc-key="6"
+                  >
+                    6
+                  </button>
+                  <button
+                    type="button"
+                    class="calc-btn calc-op"
+                    data-calc-action="op"
+                    data-calc-val="-"
+                    data-calc-key="-"
+                    aria-label="Subtract"
+                  >
+                    −
+                  </button>
 
-                  <button type="button" class="calc-btn" data-calc-action="digit" data-calc-val="1" data-calc-key="1">1</button>
-                  <button type="button" class="calc-btn" data-calc-action="digit" data-calc-val="2" data-calc-key="2">2</button>
-                  <button type="button" class="calc-btn" data-calc-action="digit" data-calc-val="3" data-calc-key="3">3</button>
-                  <button type="button" class="calc-btn calc-op" data-calc-action="op" data-calc-val="+" data-calc-key="+" aria-label="Add">+</button>
+                  <button
+                    type="button"
+                    class="calc-btn"
+                    data-calc-action="digit"
+                    data-calc-val="1"
+                    data-calc-key="1"
+                  >
+                    1
+                  </button>
+                  <button
+                    type="button"
+                    class="calc-btn"
+                    data-calc-action="digit"
+                    data-calc-val="2"
+                    data-calc-key="2"
+                  >
+                    2
+                  </button>
+                  <button
+                    type="button"
+                    class="calc-btn"
+                    data-calc-action="digit"
+                    data-calc-val="3"
+                    data-calc-key="3"
+                  >
+                    3
+                  </button>
+                  <button
+                    type="button"
+                    class="calc-btn calc-op"
+                    data-calc-action="op"
+                    data-calc-val="+"
+                    data-calc-key="+"
+                    aria-label="Add"
+                  >
+                    +
+                  </button>
 
-                  <button type="button" class="calc-btn calc-fn" data-calc-action="sign" aria-label="Toggle positive or negative">±</button>
-                  <button type="button" class="calc-btn" data-calc-action="digit" data-calc-val="0" data-calc-key="0">0</button>
-                  <button type="button" class="calc-btn" data-calc-action="decimal" data-calc-key="." aria-label="Decimal point">.</button>
-                  <button type="button" class="calc-btn calc-eq" data-calc-action="equals" data-calc-key="Enter" aria-label="Equals">=</button>
+                  <button
+                    type="button"
+                    class="calc-btn calc-fn"
+                    data-calc-action="sign"
+                    aria-label="Toggle positive or negative"
+                  >
+                    ±
+                  </button>
+                  <button
+                    type="button"
+                    class="calc-btn"
+                    data-calc-action="digit"
+                    data-calc-val="0"
+                    data-calc-key="0"
+                  >
+                    0
+                  </button>
+                  <button
+                    type="button"
+                    class="calc-btn"
+                    data-calc-action="decimal"
+                    data-calc-key="."
+                    aria-label="Decimal point"
+                  >
+                    .
+                  </button>
+                  <button
+                    type="button"
+                    class="calc-btn calc-eq"
+                    data-calc-action="equals"
+                    data-calc-key="Enter"
+                    aria-label="Equals"
+                  >
+                    =
+                  </button>
                 </div>
               </div>
             </div>
           </div>
-
-
 
           <!-- ACCORDION 5: AGENDA NOTEBOOK -->
           <div class="accordion-section" id="accNotes">
@@ -807,10 +1330,16 @@
         <div class="workspace-right">
           <!-- 1. TYPOGRAPHY CONTROLS -->
           <div class="right-panel-block">
-            <span class="panel-label" style="margin-bottom: 3px">TYPOGRAPHY CONTROLS</span>
+            <span class="panel-label" style="margin-bottom: 3px"
+              >TYPOGRAPHY CONTROLS</span
+            >
             <div class="sensory-list">
               <!-- Kinetic Focus (Pill Switch) -->
-              <div class="sensory-row" id="kineticFocusRow" data-state="disabled">
+              <div
+                class="sensory-row"
+                id="kineticFocusRow"
+                data-state="disabled"
+              >
                 <span class="sensory-name">Kinetic Focus</span>
                 <div
                   class="sensory-toggle"
@@ -822,7 +1351,11 @@
               </div>
 
               <!-- Adaptive Contrast (Pill Switch) -->
-              <div class="sensory-row" id="adaptiveContrastRow" data-state="disabled">
+              <div
+                class="sensory-row"
+                id="adaptiveContrastRow"
+                data-state="disabled"
+              >
                 <span class="sensory-name">Adaptive Contrast</span>
                 <div
                   class="sensory-toggle"
@@ -851,9 +1384,15 @@
 
           <!-- 2. SENSORY CONTROLS -->
           <div class="right-panel-block">
-            <span class="panel-label" style="margin-bottom: 3px">SENSORY CONTROLS</span>
+            <span class="panel-label" style="margin-bottom: 3px"
+              >SENSORY CONTROLS</span
+            >
             <div class="sensory-list">
-              <div class="sensory-row" data-tile-id="dark-bg" data-state="disabled">
+              <div
+                class="sensory-row"
+                data-tile-id="dark-bg"
+                data-state="disabled"
+              >
                 <span class="sensory-name">Dark Mode Filter</span>
                 <div
                   class="sensory-toggle"
@@ -863,8 +1402,17 @@
                 </div>
               </div>
 
-              <div class="sensory-row focus-row" data-tile-id="solfeggio-freq" data-audio-state="0">
-                <span class="sensory-name">Focus Tones <span class="hz-inline-readout" id="hzReadout">OFF</span></span>
+              <div
+                class="sensory-row focus-row"
+                data-tile-id="solfeggio-freq"
+                data-audio-state="0"
+              >
+                <span class="sensory-name"
+                  >Focus Tones
+                  <span class="hz-inline-readout" id="hzReadout"
+                    >OFF</span
+                  ></span
+                >
                 <div
                   class="sensory-toggle"
                   data-tooltip="Focus Tones (5-Mode Synthesizer): Cycles through 532Hz, 582Hz, Dual Chord, Warm Brown Noise, and Shimmer Breathe—generated 100% locally."
@@ -873,7 +1421,7 @@
                 </div>
               </div>
 
-                            <div class="sensory-row" data-tile-id="tts" data-state="disabled">
+              <div class="sensory-row" data-tile-id="tts" data-state="disabled">
                 <span class="sensory-name">Text To Speech</span>
                 <div
                   class="sensory-toggle"
@@ -883,8 +1431,11 @@
                 </div>
               </div>
 
-
-              <div class="sensory-row" data-tile-id="timer" data-state="disabled">
+              <div
+                class="sensory-row"
+                data-tile-id="timer"
+                data-state="disabled"
+              >
                 <span class="sensory-name">20-Min Eye Timer</span>
                 <div
                   class="sensory-toggle"
@@ -933,10 +1484,11 @@
             <div class="marquee-container">
               <span id="disclaimerText" class="marquee-content">
                 <strong>Cloudy Reader ☁️ Ergonomic Baseline</strong><br />
-                This is a client-side environmental customization utility designed
-                to optimize visual comfort and reduce screen friction. It is not a
-                medical device or ADA compliance overlay, and is not intended to
-                diagnose, treat, cure, or prevent any clinical condition.
+                This is a client-side environmental customization utility
+                designed to optimize visual comfort and reduce screen friction.
+                It is not a medical device or ADA compliance overlay, and is not
+                intended to diagnose, treat, cure, or prevent any clinical
+                condition.
                 <strong
                   >By using this extension, you acknowledge and agree to these
                   terms.</strong

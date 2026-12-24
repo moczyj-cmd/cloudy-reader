@@ -26,36 +26,206 @@ if (isTopFrame && "speechSynthesis" in window) {
   window.speechSynthesis.getVoices();
 }
 
-
-const EMOJI_STACK = ", 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji'";
+const EMOJI_STACK =
+  ", 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji'";
 
 const MASTER_FONT_ROSTER = [
-  { name: "Native UI", family: "", fontKey: "", file: "", spacing: "", variable: true },
-  { name: "Source Sans 3", family: "'Source Sans 3', system-ui, sans-serif" + EMOJI_STACK, fontKey: "Source Sans 3", file: "SourceSans3.woff2", spacing: "1.5", variable: true },
-  { name: "Noto Sans", family: "'Noto Sans', system-ui, sans-serif" + EMOJI_STACK, fontKey: "Noto Sans", file: "NotoSans.woff2", spacing: "1.5", variable: true },
-  { name: "Atkinson Next", family: "'Atkinson Hyperlegible Next', system-ui, sans-serif" + EMOJI_STACK, fontKey: "Atkinson Hyperlegible Next", file: "AtkinsonHyperlegibleNext.woff2", spacing: "1.6", variable: true },
-  { name: "Ubuntu Sans", family: "'Ubuntu Sans', 'Noto Sans', system-ui, sans-serif" + EMOJI_STACK, fontKey: "Ubuntu Sans", file: "UbuntuSans.woff2", spacing: "1.5", variable: true },
-  { name: "IBM Plex Sans", family: "'IBM Plex Sans', system-ui, sans-serif" + EMOJI_STACK, fontKey: "IBM Plex Sans", file: "IBMPlexSans.woff2", multiFiles: { w300: "IBMPlexSans-300.woff2", w400: "IBMPlexSans.woff2", w500: "IBMPlexSans-500.woff2", w600: "IBMPlexSans-600.woff2" }, spacing: "1.55", variable: true },
-  { name: "Plus Jakarta Sans", family: "'Plus Jakarta Sans', system-ui, sans-serif" + EMOJI_STACK, fontKey: "Plus Jakarta Sans", file: "PlusJakartaSans.woff2", spacing: "1.55", variable: true },
-  { name: "Andika", family: "'Andika', system-ui, sans-serif" + EMOJI_STACK, fontKey: "Andika", file: "Andika.woff2", boldFile: "Andika-700.woff2", spacing: "1.6", variable: false },
-  { name: "Lexend", family: "'Lexend', system-ui, sans-serif" + EMOJI_STACK, fontKey: "Lexend", file: "Lexend.woff2", spacing: "1.6", variable: true },
-  { name: "OpenDyslexic", family: "'OpenDyslexic', 'Comic Sans MS', sans-serif" + EMOJI_STACK, fontKey: "OpenDyslexic", file: "OpenDyslexic.woff2", boldFile: "OpenDyslexic-700.woff2", spacing: "1.6", customCSS: "text-align: left !important; letter-spacing: 0.15em !important; ", variable: false },
-  { name: "Verdana", family: "'Verdana', Geneva, sans-serif" + EMOJI_STACK, fontKey: "", file: "", spacing: "1.8", variable: false },
-  { name: "Cascadia Mono", family: "'Cascadia Mono', Consolas, monospace" + EMOJI_STACK, fontKey: "Cascadia Mono", file: "CascadiaMono.woff2", spacing: "1.6", variable: true },
-  { name: "Ubuntu Sans Mono", family: "'Ubuntu Sans Mono', monospace" + EMOJI_STACK, fontKey: "Ubuntu Sans Mono", file: "UbuntuSansMono.woff2", spacing: "1.6", variable: true },
-  { name: "Fira Code", family: "'Fira Code', monospace" + EMOJI_STACK, fontKey: "Fira Code", file: "FiraCode.woff2", spacing: "1.6", variable: true },
-  { name: "Source Code Pro", family: "'Source Code Pro', monospace" + EMOJI_STACK, fontKey: "Source Code Pro", file: "SourceCodePro.woff2", spacing: "1.6", variable: true },
-  { name: "IBM Plex Mono", family: "'IBM Plex Mono', monospace" + EMOJI_STACK, fontKey: "IBM Plex Mono", file: "IBMPlexMono.woff2", multiFiles: { w300: "IBMPlexMono-300.woff2", w400: "IBMPlexMono.woff2", w500: "IBMPlexMono-500.woff2", w600: "IBMPlexMono-600.woff2" }, spacing: "1.6", variable: true },
-  { name: "Source Serif 4", family: "'Source Serif 4', Georgia, serif" + EMOJI_STACK, fontKey: "Source Serif 4", file: "SourceSerif4.woff2", spacing: "1.6", variable: true },
-  { name: "Literata", family: "'Literata', Georgia, serif" + EMOJI_STACK, fontKey: "Literata", file: "Literata.woff2", spacing: "1.65", variable: true },
-  { name: "EB Garamond", family: "'EB Garamond', Georgia, serif" + EMOJI_STACK, fontKey: "EB Garamond", file: "EBGaramond.woff2", spacing: "1.7", variable: true },
-  { name: "Palatino", family: "'Palatino', 'Palatino Linotype', 'Book Antiqua', Georgia, serif" + EMOJI_STACK, fontKey: "", file: "", spacing: "1.65", variable: false },
-  { name: "Lora", family: "'Lora', Georgia, serif" + EMOJI_STACK, fontKey: "Lora", file: "Lora.woff2", spacing: "1.65", variable: true },
+  {
+    name: "Native UI",
+    family: "",
+    fontKey: "",
+    file: "",
+    spacing: "",
+    variable: true,
+  },
+  {
+    name: "Source Sans 3",
+    family: "'Source Sans 3', system-ui, sans-serif" + EMOJI_STACK,
+    fontKey: "Source Sans 3",
+    file: "SourceSans3.woff2",
+    spacing: "1.5",
+    variable: true,
+  },
+  {
+    name: "Noto Sans",
+    family: "'Noto Sans', system-ui, sans-serif" + EMOJI_STACK,
+    fontKey: "Noto Sans",
+    file: "NotoSans.woff2",
+    spacing: "1.5",
+    variable: true,
+  },
+  {
+    name: "Atkinson Next",
+    family: "'Atkinson Hyperlegible Next', system-ui, sans-serif" + EMOJI_STACK,
+    fontKey: "Atkinson Hyperlegible Next",
+    file: "AtkinsonHyperlegibleNext.woff2",
+    spacing: "1.6",
+    variable: true,
+  },
+  {
+    name: "Ubuntu Sans",
+    family: "'Ubuntu Sans', 'Noto Sans', system-ui, sans-serif" + EMOJI_STACK,
+    fontKey: "Ubuntu Sans",
+    file: "UbuntuSans.woff2",
+    spacing: "1.5",
+    variable: true,
+  },
+  {
+    name: "IBM Plex Sans",
+    family: "'IBM Plex Sans', system-ui, sans-serif" + EMOJI_STACK,
+    fontKey: "IBM Plex Sans",
+    file: "IBMPlexSans.woff2",
+    multiFiles: {
+      w300: "IBMPlexSans-300.woff2",
+      w400: "IBMPlexSans.woff2",
+      w500: "IBMPlexSans-500.woff2",
+      w600: "IBMPlexSans-600.woff2",
+    },
+    spacing: "1.55",
+    variable: true,
+  },
+  {
+    name: "Plus Jakarta Sans",
+    family: "'Plus Jakarta Sans', system-ui, sans-serif" + EMOJI_STACK,
+    fontKey: "Plus Jakarta Sans",
+    file: "PlusJakartaSans.woff2",
+    spacing: "1.55",
+    variable: true,
+  },
+  {
+    name: "Andika",
+    family: "'Andika', system-ui, sans-serif" + EMOJI_STACK,
+    fontKey: "Andika",
+    file: "Andika.woff2",
+    boldFile: "Andika-700.woff2",
+    spacing: "1.6",
+    variable: false,
+  },
+  {
+    name: "Lexend",
+    family: "'Lexend', system-ui, sans-serif" + EMOJI_STACK,
+    fontKey: "Lexend",
+    file: "Lexend.woff2",
+    spacing: "1.6",
+    variable: true,
+  },
+  {
+    name: "OpenDyslexic",
+    family: "'OpenDyslexic', 'Comic Sans MS', sans-serif" + EMOJI_STACK,
+    fontKey: "OpenDyslexic",
+    file: "OpenDyslexic.woff2",
+    boldFile: "OpenDyslexic-700.woff2",
+    spacing: "1.6",
+    customCSS:
+      "text-align: left !important; letter-spacing: 0.15em !important; ",
+    variable: false,
+  },
+  {
+    name: "Verdana",
+    family: "'Verdana', Geneva, sans-serif" + EMOJI_STACK,
+    fontKey: "",
+    file: "",
+    spacing: "1.8",
+    variable: false,
+  },
+  {
+    name: "Cascadia Mono",
+    family: "'Cascadia Mono', Consolas, monospace" + EMOJI_STACK,
+    fontKey: "Cascadia Mono",
+    file: "CascadiaMono.woff2",
+    spacing: "1.6",
+    variable: true,
+  },
+  {
+    name: "Ubuntu Sans Mono",
+    family: "'Ubuntu Sans Mono', monospace" + EMOJI_STACK,
+    fontKey: "Ubuntu Sans Mono",
+    file: "UbuntuSansMono.woff2",
+    spacing: "1.6",
+    variable: true,
+  },
+  {
+    name: "Fira Code",
+    family: "'Fira Code', monospace" + EMOJI_STACK,
+    fontKey: "Fira Code",
+    file: "FiraCode.woff2",
+    spacing: "1.6",
+    variable: true,
+  },
+  {
+    name: "Source Code Pro",
+    family: "'Source Code Pro', monospace" + EMOJI_STACK,
+    fontKey: "Source Code Pro",
+    file: "SourceCodePro.woff2",
+    spacing: "1.6",
+    variable: true,
+  },
+  {
+    name: "IBM Plex Mono",
+    family: "'IBM Plex Mono', monospace" + EMOJI_STACK,
+    fontKey: "IBM Plex Mono",
+    file: "IBMPlexMono.woff2",
+    multiFiles: {
+      w300: "IBMPlexMono-300.woff2",
+      w400: "IBMPlexMono.woff2",
+      w500: "IBMPlexMono-500.woff2",
+      w600: "IBMPlexMono-600.woff2",
+    },
+    spacing: "1.6",
+    variable: true,
+  },
+  {
+    name: "Source Serif 4",
+    family: "'Source Serif 4', Georgia, serif" + EMOJI_STACK,
+    fontKey: "Source Serif 4",
+    file: "SourceSerif4.woff2",
+    spacing: "1.6",
+    variable: true,
+  },
+  {
+    name: "Literata",
+    family: "'Literata', Georgia, serif" + EMOJI_STACK,
+    fontKey: "Literata",
+    file: "Literata.woff2",
+    spacing: "1.65",
+    variable: true,
+  },
+  {
+    name: "EB Garamond",
+    family: "'EB Garamond', Georgia, serif" + EMOJI_STACK,
+    fontKey: "EB Garamond",
+    file: "EBGaramond.woff2",
+    spacing: "1.7",
+    variable: true,
+  },
+  {
+    name: "Palatino",
+    family:
+      "'Palatino', 'Palatino Linotype', 'Book Antiqua', Georgia, serif" +
+      EMOJI_STACK,
+    fontKey: "",
+    file: "",
+    spacing: "1.65",
+    variable: false,
+  },
+  {
+    name: "Lora",
+    family: "'Lora', Georgia, serif" + EMOJI_STACK,
+    fontKey: "Lora",
+    file: "Lora.woff2",
+    spacing: "1.65",
+    variable: true,
+  },
 ];
 
 function buildLocalFontFaceCSS(fontObj) {
   if (!fontObj || !fontObj.file || !fontObj.fontKey) return "";
-  if (typeof chrome === "undefined" || !chrome.runtime || !chrome.runtime.getURL) return "";
+  if (
+    typeof chrome === "undefined" ||
+    !chrome.runtime ||
+    !chrome.runtime.getURL
+  )
+    return "";
 
   if (fontObj.multiFiles) {
     const u300 = chrome.runtime.getURL("fonts/" + fontObj.multiFiles.w300);
@@ -63,10 +233,32 @@ function buildLocalFontFaceCSS(fontObj) {
     const u500 = chrome.runtime.getURL("fonts/" + fontObj.multiFiles.w500);
     const u600 = chrome.runtime.getURL("fonts/" + fontObj.multiFiles.w600);
     return (
-      "@font-face { font-family: '" + fontObj.fontKey + "'; src: url('" + u300 + "') format('woff2'), url('" + u400 + "') format('woff2'); font-weight: 300; font-style: normal; font-display: swap; } " +
-      "@font-face { font-family: '" + fontObj.fontKey + "'; src: url('" + u400 + "') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; } " +
-      "@font-face { font-family: '" + fontObj.fontKey + "'; src: url('" + u500 + "') format('woff2'), url('" + u400 + "') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; } " +
-      "@font-face { font-family: '" + fontObj.fontKey + "'; src: url('" + u600 + "') format('woff2'), url('" + u400 + "') format('woff2'); font-weight: 600 700; font-style: normal; font-display: swap; } "
+      "@font-face { font-family: '" +
+      fontObj.fontKey +
+      "'; src: url('" +
+      u300 +
+      "') format('woff2'), url('" +
+      u400 +
+      "') format('woff2'); font-weight: 300; font-style: normal; font-display: swap; } " +
+      "@font-face { font-family: '" +
+      fontObj.fontKey +
+      "'; src: url('" +
+      u400 +
+      "') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; } " +
+      "@font-face { font-family: '" +
+      fontObj.fontKey +
+      "'; src: url('" +
+      u500 +
+      "') format('woff2'), url('" +
+      u400 +
+      "') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; } " +
+      "@font-face { font-family: '" +
+      fontObj.fontKey +
+      "'; src: url('" +
+      u600 +
+      "') format('woff2'), url('" +
+      u400 +
+      "') format('woff2'); font-weight: 600 700; font-style: normal; font-display: swap; } "
     );
   }
 
@@ -74,8 +266,18 @@ function buildLocalFontFaceCSS(fontObj) {
     const uReg = chrome.runtime.getURL("fonts/" + fontObj.file);
     const uBold = chrome.runtime.getURL("fonts/" + fontObj.boldFile);
     return (
-      "@font-face { font-family: '" + fontObj.fontKey + "'; src: url('" + uReg + "') format('woff2'); font-weight: 300 400; font-style: normal; font-display: swap; } " +
-      "@font-face { font-family: '" + fontObj.fontKey + "'; src: url('" + uBold + "') format('woff2'), url('" + uReg + "') format('woff2'); font-weight: 500 900; font-style: normal; font-display: swap; } "
+      "@font-face { font-family: '" +
+      fontObj.fontKey +
+      "'; src: url('" +
+      uReg +
+      "') format('woff2'); font-weight: 300 400; font-style: normal; font-display: swap; } " +
+      "@font-face { font-family: '" +
+      fontObj.fontKey +
+      "'; src: url('" +
+      uBold +
+      "') format('woff2'), url('" +
+      uReg +
+      "') format('woff2'); font-weight: 500 900; font-style: normal; font-display: swap; } "
     );
   }
 
@@ -135,7 +337,6 @@ function speakTextLocally(rawText) {
 
   synth.addEventListener("voiceschanged", onVoicesReady, { once: true });
 }
-
 
 // -------------------------------------------------------------
 // Non-Intrusive 20-Minute Calibration Toast Banner
@@ -289,23 +490,29 @@ function launchFullscreenAmbient(ambientConfig) {
       if (greenMode === "cycle") {
         if (greenStep === 1) {
           backgroundLayer.style.background = "#00FF00";
-          backgroundLayer.style.animation = "cloudyGltBreatheFs 8s infinite alternate ease-in-out";
+          backgroundLayer.style.animation =
+            "cloudyGltBreatheFs 8s infinite alternate ease-in-out";
         } else if (greenStep === 2) {
           backgroundLayer.style.background = "#7CFF00";
-          backgroundLayer.style.animation = "cloudyGltBreatheFs 8s infinite alternate ease-in-out";
+          backgroundLayer.style.animation =
+            "cloudyGltBreatheFs 8s infinite alternate ease-in-out";
         } else if (greenStep === 3) {
-          backgroundLayer.style.animation = "cloudyGltBlendFs 12s infinite alternate ease-in-out";
+          backgroundLayer.style.animation =
+            "cloudyGltBlendFs 12s infinite alternate ease-in-out";
         } else if (greenStep === 4) {
           backgroundLayer.style.backgroundColor = "#00FF00";
           backgroundLayer.style.backgroundImage =
             "conic-gradient(#7CFF00 90deg, transparent 90deg 180deg, #7CFF00 180deg 270deg, transparent 270deg)";
           backgroundLayer.style.backgroundSize = "60px 60px";
-          backgroundLayer.style.animation = "cloudyGltBreatheFs 8s infinite alternate ease-in-out";
+          backgroundLayer.style.animation =
+            "cloudyGltBreatheFs 8s infinite alternate ease-in-out";
         }
         backgroundLayer.style.filter = "none";
       } else if (greenMode === "static") {
         let bgTarget =
-          greenStep <= 3 || (greenStep >= 7 && greenStep <= 9) ? "#00FF00" : "#7CFF00";
+          greenStep <= 3 || (greenStep >= 7 && greenStep <= 9)
+            ? "#00FF00"
+            : "#7CFF00";
         if (greenStep >= 7) {
           backgroundLayer.style.backgroundColor = "#00FF00";
           backgroundLayer.style.backgroundImage =
@@ -326,7 +533,8 @@ function launchFullscreenAmbient(ambientConfig) {
           8: 0.5,
           9: 1.0,
         };
-        backgroundLayer.style.filter = "brightness(" + luxLevels[greenStep] + ")";
+        backgroundLayer.style.filter =
+          "brightness(" + luxLevels[greenStep] + ")";
       }
     } else if (lampType === "blue") {
       if (blueMode === "coffee") {
@@ -334,10 +542,12 @@ function launchFullscreenAmbient(ambientConfig) {
         backgroundLayer.style.filter = "none";
       } else if (blueMode === "rezzed") {
         backgroundLayer.style.background = "#0047FF";
-        backgroundLayer.style.animation = "bltBreatheFs 8s infinite alternate ease-in-out";
+        backgroundLayer.style.animation =
+          "bltBreatheFs 8s infinite alternate ease-in-out";
         backgroundLayer.style.filter = "none";
       } else if (blueMode === "cycle") {
-        backgroundLayer.style.animation = "bltBlendFs 12s infinite alternate ease-in-out";
+        backgroundLayer.style.animation =
+          "bltBlendFs 12s infinite alternate ease-in-out";
         backgroundLayer.style.filter = "none";
       }
     } else if (lampType === "amber") {
@@ -349,10 +559,12 @@ function launchFullscreenAmbient(ambientConfig) {
       } else if (amberMode === "blend") {
         backgroundLayer.style.background =
           "radial-gradient(circle at 50% 50%, #FFA657 0%, #FF0000 80%)";
-        backgroundLayer.style.animation = "cloudyGltBreatheFs 8s infinite alternate ease-in-out";
+        backgroundLayer.style.animation =
+          "cloudyGltBreatheFs 8s infinite alternate ease-in-out";
         backgroundLayer.style.filter = "none";
       } else {
-        backgroundLayer.style.animation = "amberBlendFs 12s infinite alternate ease-in-out";
+        backgroundLayer.style.animation =
+          "amberBlendFs 12s infinite alternate ease-in-out";
         backgroundLayer.style.filter = "none";
       }
     } else if (lampType === "kitchen") {
@@ -377,7 +589,9 @@ function launchFullscreenAmbient(ambientConfig) {
         outerColor +
         " 100%)";
       backgroundLayer.style.animation =
-        "cloudyGltBreatheFs " + kitchenRhythm + "s infinite alternate ease-in-out";
+        "cloudyGltBreatheFs " +
+        kitchenRhythm +
+        "s infinite alternate ease-in-out";
       backgroundLayer.style.filter = "none";
     }
   };
@@ -413,7 +627,13 @@ function launchFullscreenAmbient(ambientConfig) {
         : lampType === "blue"
           ? "Blue Lamp"
           : lampType === "kitchen"
-            ? "Light Kitchen (" + kitchenWl + "nm • " + kitchenTemp + "K • " + kitchenRhythm + "s)"
+            ? "Light Kitchen (" +
+              kitchenWl +
+              "nm • " +
+              kitchenTemp +
+              "K • " +
+              kitchenRhythm +
+              "s)"
             : "Amber Lamp";
   };
   updateTitleText();
@@ -482,9 +702,13 @@ function launchFullscreenAmbient(ambientConfig) {
             }[greenStep]
           : "OFF";
       btnCycleG.innerHTML =
-        '<span class="fs-tile-label">CYCLE</span><span class="fs-hz-readout">' + cTxt + "</span>";
+        '<span class="fs-tile-label">CYCLE</span><span class="fs-hz-readout">' +
+        cTxt +
+        "</span>";
       btnStaticG.innerHTML =
-        '<span class="fs-tile-label">STATIC</span><span class="fs-hz-readout">' + sTxt + "</span>";
+        '<span class="fs-tile-label">STATIC</span><span class="fs-hz-readout">' +
+        sTxt +
+        "</span>";
     };
     btnCycleG.onclick = (e) => {
       e.stopPropagation();
@@ -767,7 +991,17 @@ function executeAudioState(tilesArray) {
   if (!isTopFrame) return;
   haltAcoustics();
   const activePulse = tilesArray.find((id) => id.startsWith("solfeggio-freq-"));
-  if (!activePulse) return;
+  if (!activePulse || document.hidden) return;
+
+  if (
+    typeof chrome !== "undefined" &&
+    chrome.runtime &&
+    chrome.runtime.sendMessage
+  ) {
+    chrome.runtime.sendMessage({ action: "claim-audio-lease" }, () => {
+      void chrome.runtime.lastError;
+    });
+  }
 
   establishAcoustics();
 
@@ -799,10 +1033,14 @@ function executeAudioState(tilesArray) {
     wave582.start();
   }
 
-    if (freqMode === "4") {
+  if (freqMode === "4") {
     const bufferSize = cloudyAudioCtx.sampleRate * 5;
     const fadeSamples = Math.floor(cloudyAudioCtx.sampleRate * 0.15);
-    const noiseBuffer = cloudyAudioCtx.createBuffer(2, bufferSize, cloudyAudioCtx.sampleRate);
+    const noiseBuffer = cloudyAudioCtx.createBuffer(
+      2,
+      bufferSize,
+      cloudyAudioCtx.sampleRate,
+    );
 
     for (let ch = 0; ch < 2; ch++) {
       const output = noiseBuffer.getChannelData(ch);
@@ -823,7 +1061,7 @@ function executeAudioState(tilesArray) {
         output[i] = tailSample * (1 - t) + output[i] * t;
       }
     }
-        brownNoiseNode = cloudyAudioCtx.createBufferSource();
+    brownNoiseNode = cloudyAudioCtx.createBufferSource();
     brownNoiseNode.buffer = noiseBuffer;
     brownNoiseNode.loop = true;
 
@@ -831,8 +1069,7 @@ function executeAudioState(tilesArray) {
     brownFilterNode.type = "lowpass";
     brownFilterNode.frequency.setValueAtTime(420, cloudyAudioCtx.currentTime);
 
-
-        brownNoiseNode.connect(brownFilterNode);
+    brownNoiseNode.connect(brownFilterNode);
     brownFilterNode.connect(mainAudioGain);
     brownNoiseNode.start();
   }
@@ -848,8 +1085,6 @@ function executeAudioState(tilesArray) {
     pulseLfoNode.start();
   }
 }
-
-
 
 // -------------------------------------------------------------
 // Multi-Point + Text-Contrast Background Luma Scanner
@@ -883,7 +1118,11 @@ function detectPageTheme(useCache = false) {
   const docEl = document.documentElement;
   const bodyEl = document.body;
   if (docEl && bodyEl) {
-    const combinedClass = ((docEl.className || "") + " " + (bodyEl.className || "")).toLowerCase();
+    const combinedClass = (
+      (docEl.className || "") +
+      " " +
+      (bodyEl.className || "")
+    ).toLowerCase();
     const dataTheme = (
       (docEl.getAttribute("data-theme") || "") +
       " " +
@@ -935,7 +1174,7 @@ function detectPageTheme(useCache = false) {
       document.querySelector("#app"),
       document.querySelector("#root"),
       document.body,
-      document.documentElement
+      document.documentElement,
     );
 
     for (let el of elementsToScan) {
@@ -961,7 +1200,9 @@ function detectPageTheme(useCache = false) {
 
   if (isDark === null && document.body) {
     const sampleTextEl =
-      document.querySelector("p, article, message-content, h1, h2, h3, a, span") || document.body;
+      document.querySelector(
+        "p, article, message-content, h1, h2, h3, a, span",
+      ) || document.body;
     try {
       const textStyle = window.getComputedStyle(sampleTextEl);
       if (textStyle && textStyle.color) {
@@ -1125,7 +1366,6 @@ function tagIconFontElements(roots = null) {
   }
 }
 
-
 function applyTypographyEngine(manifestState, resolved) {
   let legacySheet = document.getElementById("lotus-theme-styles");
   if (legacySheet) legacySheet.remove();
@@ -1135,8 +1375,10 @@ function applyTypographyEngine(manifestState, resolved) {
   let useKinetic = !!manifestState.kineticFocus;
 
   if (resolved.isPreset && resolved.loadout) {
-    if (resolved.loadout.contrast !== undefined) useContrast = !!resolved.loadout.contrast;
-    if (resolved.loadout.kinetic !== undefined) useKinetic = !!resolved.loadout.kinetic;
+    if (resolved.loadout.contrast !== undefined)
+      useContrast = !!resolved.loadout.contrast;
+    if (resolved.loadout.kinetic !== undefined)
+      useKinetic = !!resolved.loadout.kinetic;
   }
 
   let existingSheet = document.getElementById("cloudy-theme-styles");
@@ -1164,21 +1406,19 @@ function applyTypographyEngine(manifestState, resolved) {
 
   if (!activeFontObj) return;
 
-    tagIconFontElements();
+  tagIconFontElements();
 
   const iconGuard =
     ':not([data-cloudy-icon="true"]):not([data-cloudy-icon="true"] *):not(mat-icon):not(mat-icon *):not([fonticon]):not([data-mat-icon-type]):not([class*="icon" i]):not([class*="symbol" i]):not([class*="glyph" i]):not([class*="ligature" i]):not([class*="material-icons" i]):not([class*="material-symbols" i])';
 
-  const paintTarget =
-    `body, :is(p, h1, h2, h3, h4, h5, h6, a, li, td, th, strong, b, em, label, button, input, textarea, c-wiz, yt-formatted-string, yt-attributed-string, message-content, text-message-content, model-response, user-message, .markdown-body)${iconGuard}, div${iconGuard}:not([class*="code"]):not([id^="cloudy-"]), span${iconGuard}:not([class*="token"]), #kr-renderer, #kr-renderer *, #kindleReader_content, #kindleReader_content *, .kp-notebook-printable, .kcr-reading-area, [id*="kindleReader"] *, .calibre, .calibre *, svg text, svg tspan`;
+  const paintTarget = `body, :is(p, h1, h2, h3, h4, h5, h6, a, li, td, th, strong, b, em, label, button, input, textarea, c-wiz, yt-formatted-string, yt-attributed-string, message-content, text-message-content, model-response, user-message, .markdown-body)${iconGuard}, div${iconGuard}:not([class*="code"]):not([id^="cloudy-"]), span${iconGuard}:not([class*="token"]), #kr-renderer, #kr-renderer *, #kindleReader_content, #kindleReader_content *, .kp-notebook-printable, .kcr-reading-area, [id*="kindleReader"] *, .calibre, .calibre *, svg text, svg tspan`;
 
-  const layoutTarget =
-    `:is(p, li, td, th, blockquote, dd, dt, figcaption, article p, section p, #content-text, yt-attributed-string#content-text, #description-inline-expander, .markdown-body, .markdown-body p, .markdown-body li, message-content, message-content p, text-message-content, model-response, user-message)${iconGuard}, #kr-renderer p, #kr-renderer div, #kr-renderer span, #kindleReader_content p, #kindleReader_content div, #kindleReader_content span, .kcr-reading-area p, .kcr-reading-area span, [id*="kindleReader"] p, [id*="kindleReader"] span`;
+  const layoutTarget = `:is(p, li, td, th, blockquote, dd, dt, figcaption, article p, section p, #content-text, yt-attributed-string#content-text, #description-inline-expander, .markdown-body, .markdown-body p, .markdown-body li, message-content, message-content p, text-message-content, model-response, user-message)${iconGuard}, #kr-renderer p, #kr-renderer div, #kr-renderer span, #kindleReader_content p, #kindleReader_content div, #kindleReader_content span, .kcr-reading-area p, .kcr-reading-area span, [id*="kindleReader"] p, [id*="kindleReader"] span`;
 
-  const universalSizeTarget =
-    `:is(p, li, td, th, blockquote, dd, dt, figcaption, article, section, a, label, yt-formatted-string, yt-attributed-string, message-content, text-message-content, model-response, user-message, .markdown-body)${iconGuard}, div${iconGuard}:not([class*="logo"]):not([id^="cloudy-"]), span${iconGuard}:not([class*="logo"]):not([id^="cloudy-"]), #kr-renderer p, #kr-renderer div, #kr-renderer span, #kindleReader_content p, #kindleReader_content div, #kindleReader_content span, .kcr-reading-area p, .kcr-reading-area span`;
+  const universalSizeTarget = `:is(p, li, td, th, blockquote, dd, dt, figcaption, article, section, a, label, yt-formatted-string, yt-attributed-string, message-content, text-message-content, model-response, user-message, .markdown-body)${iconGuard}, div${iconGuard}:not([class*="logo"]):not([id^="cloudy-"]), span${iconGuard}:not([class*="logo"]):not([id^="cloudy-"]), #kr-renderer p, #kr-renderer div, #kr-renderer span, #kindleReader_content p, #kindleReader_content div, #kindleReader_content span, .kcr-reading-area p, .kcr-reading-area span`;
 
-  let layoutRules = "word-break: break-word !important; overflow-wrap: break-word !important; ";
+  let layoutRules =
+    "word-break: break-word !important; overflow-wrap: break-word !important; ";
   let paintRules = "font-synthesis: weight style !important; ";
   let sizeOverrideCSS = "";
 
@@ -1223,7 +1463,9 @@ function applyTypographyEngine(manifestState, resolved) {
   }
 
   const headTarget = document.head || document.documentElement;
-  const familyRule = activeFontObj.family ? "font-family: " + activeFontObj.family + " !important;" : "";
+  const familyRule = activeFontObj.family
+    ? "font-family: " + activeFontObj.family + " !important;"
+    : "";
   const localFontFaceRule = buildLocalFontFaceCSS(activeFontObj);
 
   const compiledCSS =
@@ -1240,8 +1482,8 @@ function applyTypographyEngine(manifestState, resolved) {
     layoutRules +
     " } " +
     sizeOverrideCSS +
-    "cloudy-word { display: inline !important; font-weight: var(--cloudy-font-weight, 400) !important; font-variation-settings: \"wght\" var(--cloudy-font-weight-num, 400) !important; } " +
-    "cloudy-word > cloudy-focus, body cloudy-focus { font-weight: var(--cloudy-kinetic-weight, 600) !important; font-variation-settings: \"wght\" var(--cloudy-kinetic-weight-num, 600) !important; font-synthesis: weight style !important; -webkit-text-stroke: 0px transparent !important; color: inherit !important; opacity: 1 !important; display: inline !important; }";
+    'cloudy-word { display: inline !important; font-weight: var(--cloudy-font-weight, 400) !important; font-variation-settings: "wght" var(--cloudy-font-weight-num, 400) !important; } ' +
+    'cloudy-word > cloudy-focus, body cloudy-focus { font-weight: var(--cloudy-kinetic-weight, 600) !important; font-variation-settings: "wght" var(--cloudy-kinetic-weight-num, 600) !important; font-synthesis: weight style !important; -webkit-text-stroke: 0px transparent !important; color: inherit !important; opacity: 1 !important; display: inline !important; }';
 
   if (!existingSheet) {
     existingSheet = document.createElement("style");
@@ -1265,8 +1507,10 @@ function evaluateAdaptiveContrast(state, resolved) {
   let useKinetic = !!state.kineticFocus;
 
   if (resolved.isPreset && resolved.loadout) {
-    if (resolved.loadout.contrast !== undefined) useContrast = !!resolved.loadout.contrast;
-    if (resolved.loadout.kinetic !== undefined) useKinetic = !!resolved.loadout.kinetic;
+    if (resolved.loadout.contrast !== undefined)
+      useContrast = !!resolved.loadout.contrast;
+    if (resolved.loadout.kinetic !== undefined)
+      useKinetic = !!resolved.loadout.kinetic;
   }
 
   const isDark = !!resolved.isDarkPage;
@@ -1309,7 +1553,11 @@ function evaluateAdaptiveContrast(state, resolved) {
 // -------------------------------------------------------------
 function applyKineticFocus(state, resolved, rootNodes = null) {
   let useKinetic = !!state.kineticFocus;
-  if (resolved.isPreset && resolved.loadout && resolved.loadout.kinetic !== undefined) {
+  if (
+    resolved.isPreset &&
+    resolved.loadout &&
+    resolved.loadout.kinetic !== undefined
+  ) {
     useKinetic = !!resolved.loadout.kinetic;
   }
 
@@ -1323,7 +1571,11 @@ function applyKineticFocus(state, resolved, rootNodes = null) {
       Array.from(node.childNodes).forEach((child) => unwrapKineticTags(child));
     }
     const tag = node.tagName ? node.tagName.toLowerCase() : "";
-    if (tag === "cloudy-focus" || tag === "cloudy-word" || tag === "lotus-focus") {
+    if (
+      tag === "cloudy-focus" ||
+      tag === "cloudy-word" ||
+      tag === "lotus-focus"
+    ) {
       const parent = node.parentNode;
       if (parent) {
         if (tag === "cloudy-word") {
@@ -1364,7 +1616,7 @@ function applyKineticFocus(state, resolved, rootNodes = null) {
     return false;
   }
 
-   function collectTextNodes(node, textNodes = []) {
+  function collectTextNodes(node, textNodes = []) {
     if (!node) return textNodes;
 
     if (node.nodeType === Node.ELEMENT_NODE) {
@@ -1402,7 +1654,10 @@ function applyKineticFocus(state, resolved, rootNodes = null) {
         return textNodes;
       }
       const cls = typeof node.className === "string" ? node.className : "";
-      if (cls && /icon|symbol|glyph|ligature|material-icons|material-symbols/i.test(cls)) {
+      if (
+        cls &&
+        /icon|symbol|glyph|ligature|material-icons|material-symbols/i.test(cls)
+      ) {
         return textNodes;
       }
     }
@@ -1414,7 +1669,7 @@ function applyKineticFocus(state, resolved, rootNodes = null) {
         parentEl &&
         !isEditableNode(parentEl) &&
         !parentEl.closest(
-          'cloudy-word, cloudy-focus, code, pre, code-block, .code-block, mat-icon, [data-cloudy-icon="true"], [fonticon], [data-mat-icon-type]'
+          'cloudy-word, cloudy-focus, code, pre, code-block, .code-block, mat-icon, [data-cloudy-icon="true"], [fonticon], [data-mat-icon-type]',
         ) &&
         ![
           "script",
@@ -1452,13 +1707,15 @@ function applyKineticFocus(state, resolved, rootNodes = null) {
     return textNodes;
   }
 
-
   const scanTargets =
     rootNodes && rootNodes.length > 0 ? rootNodes : [document.body];
   let nodesToProcess = [];
   for (let i = 0; i < scanTargets.length; i++) {
     const target = scanTargets[i];
-    if (target && (target === document.body || document.body.contains(target))) {
+    if (
+      target &&
+      (target === document.body || document.body.contains(target))
+    ) {
       collectTextNodes(target, nodesToProcess);
     }
   }
@@ -1478,7 +1735,7 @@ function applyKineticFocus(state, resolved, rootNodes = null) {
       if (word.trim() === "" || !letterRegex.test(word)) {
         fragment.appendChild(document.createTextNode(word));
       } else {
-        // Split by full Unicode code points (Array.from) so surrogate pairs/emojis never break into 
+        // Split by full Unicode code points (Array.from) so surrogate pairs/emojis never break into
         const chars = Array.from(word);
         const splitPoint = Math.ceil(chars.length * 0.4);
         const firstPart = chars.slice(0, splitPoint).join("");
@@ -1489,7 +1746,8 @@ function applyKineticFocus(state, resolved, rootNodes = null) {
         cloudyFocus.textContent = firstPart;
 
         cloudyWord.appendChild(cloudyFocus);
-        if (secondPart) cloudyWord.appendChild(document.createTextNode(secondPart));
+        if (secondPart)
+          cloudyWord.appendChild(document.createTextNode(secondPart));
 
         fragment.appendChild(cloudyWord);
       }
@@ -1528,7 +1786,9 @@ function processCloudyState(incomingState) {
       if (resolved.loadout.tint && resolved.loadout.tint !== "off") {
         activeTint = resolved.loadout.tint;
         activeIntensity =
-          resolved.loadout.tintIntensity !== undefined ? resolved.loadout.tintIntensity : 20;
+          resolved.loadout.tintIntensity !== undefined
+            ? resolved.loadout.tintIntensity
+            : 20;
       } else {
         activeTint = "off";
       }
@@ -1547,7 +1807,10 @@ function processCloudyState(incomingState) {
     }
 
     let darkStyle = document.getElementById("cloudy-dark-bg-style");
-    if (incomingState.enabledTiles && incomingState.enabledTiles.includes("dark-bg")) {
+    if (
+      incomingState.enabledTiles &&
+      incomingState.enabledTiles.includes("dark-bg")
+    ) {
       if (!darkStyle) {
         darkStyle = document.createElement("style");
         darkStyle.id = "cloudy-dark-bg-style";
@@ -1561,7 +1824,10 @@ function processCloudyState(incomingState) {
       if (darkStyle) darkStyle.remove();
     }
 
-    if (incomingState.enabledTiles && incomingState.enabledTiles.includes("timer")) {
+    if (
+      incomingState.enabledTiles &&
+      incomingState.enabledTiles.includes("timer")
+    ) {
       if (!activeCloudyTimer) {
         activeCloudyTimer = setInterval(() => {
           showCalibrationToast();
@@ -1643,13 +1909,17 @@ const cloudyObserver = new MutationObserver((mutations) => {
       const rootsArray = Array.from(pendingMutationRoots);
       pendingMutationRoots.clear();
 
-            requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
         if (document.getElementById("cloudy-theme-styles")) {
           tagIconFontElements(rootsArray);
         }
         const resolved = resolveActiveLoadout(cachedCloudyState, true);
         let useKinetic = !!cachedCloudyState.kineticFocus;
-        if (resolved.isPreset && resolved.loadout && resolved.loadout.kinetic !== undefined) {
+        if (
+          resolved.isPreset &&
+          resolved.loadout &&
+          resolved.loadout.kinetic !== undefined
+        ) {
           useKinetic = !!resolved.loadout.kinetic;
         }
         if (useKinetic) {
@@ -1658,7 +1928,6 @@ const cloudyObserver = new MutationObserver((mutations) => {
         initCloudyObserver();
         isUpdatingDOM = false;
       });
-
     }, 100);
   }
 });
@@ -1677,6 +1946,9 @@ chrome.runtime.onMessage.addListener((payload, sender, callback) => {
   if (payload.action === "applyState" && payload.state) {
     processCloudyState(payload.state);
     if (callback) callback({ success: true });
+  } else if (payload.action === "stop-audio") {
+    haltAcoustics();
+    if (callback) callback({ success: true });
   } else if (payload.action === "queryTabTheme") {
     const isDark =
       cachedCloudyState &&
@@ -1690,7 +1962,8 @@ chrome.runtime.onMessage.addListener((payload, sender, callback) => {
     launchFullscreenAmbient(payload);
     if (callback) callback({ success: true });
   } else if (payload.action === "execute-tts" && payload.text) {
-    if (isTopFrame && cachedCloudyState && cachedCloudyState.enabledTiles.includes("tts")) {
+    const tiles = (cachedCloudyState && cachedCloudyState.enabledTiles) || [];
+    if (isTopFrame && (tiles.includes("tts") || tiles.length === 0)) {
       speakTextLocally(payload.text);
     }
     if (callback) callback({ success: true });
