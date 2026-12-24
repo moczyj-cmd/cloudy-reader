@@ -40,8 +40,8 @@ Cloudy Reader is a Manifest V3 browser extension built to eliminate optical crow
 
 ---
 
-### Why the Typography Suite?
----
+## Why the Typography Suite?
+
 Most websites still default to legacy typefaces designed in the 1990s for low-DPI CRT monitors, which can cause optical crowding and eye strain on modern high-DPI displays. Cloudy Reader replaces them with **20 bundled, open-source `.woff2` fonts** organized across four functional suites (*Power, Wellness, Tech, and Scholar*), paired with optical smoothing, Custom Static Sets, and Auto-Match light/dark pairings. Every font file is served **100% locally**—zero CDN calls, zero outbound requests, zero telemetry.
 
 ---
