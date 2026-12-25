@@ -1,4 +1,4 @@
-CLOUDY READER (v1.9.0) — QUICK INSTALL GUIDE
+CLOUDY READER (v2.0.0) — QUICK INSTALL GUIDE
 ============================================
 
 Cloudy Reader is a 100% local, zero-telemetry Chromium extension.

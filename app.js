@@ -1,6 +1,6 @@
 /**
  * ==========================================================================
- * Cloudy Reader ☁️ Synchronized Engine & State Persistence Layer (v1.8.0 Master)
+ * Cloudy Reader ☁️ Synchronized Engine & State Persistence Layer (v2.0.0 Master)
  * ==========================================================================
  */
 
@@ -112,8 +112,8 @@ const CloudyEngine = {
     },
     {
       badge: "STEP 2 OF 4",
-      title: "Master Typography & Curated Suits",
-      body: "Many sites still default to legacy typefaces built for 1990s low-DPI CRTs. Cloudy Reader replaces them with 20 local .woff2 open-source fonts (Power, Wellness, Tech, Scholar) plus Custom Static Sets and Auto-Match pairs—100% local, zero outbound telemetry.",
+      title: "Master Typography & Curated Suites",
+      body: "Many sites still default to legacy typefaces built for 1990s low-DPI CRTs. Cloudy Reader replaces them with 20 curated local typefaces (Power, Wellness, Tech, Scholar) plus Custom Static Sets and Auto-Match pairs—100% local, zero outbound telemetry.",
       tag: "TYPOGRAPHY SUITE",
       hint: "Hover over any font button for legibility notes; optical smoothing and local .woff2 files keep rendering sharp on high-DPI displays.",
     },
@@ -3181,8 +3181,6 @@ const CloudyEngine = {
         }
 
         this.nodes.sensoryRows.forEach((row) => {
-          
-          
           const id = row.getAttribute("data-tile-id");
           if (id === "solfeggio-freq") {
             const activeAudioState = this.state.enabledTiles.find((tile) =>
